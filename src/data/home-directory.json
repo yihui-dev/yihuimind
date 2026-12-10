@@ -1,0 +1,70 @@
+{
+  "recentProjects": [
+    {
+      "id": "yihuimind",
+      "title": "YihuiMind",
+      "description": "Agent-Native 个人工作台文档、MCP 协作协议与配置指南。",
+      "href": "/docs/yihuimind",
+      "docsHref": "/docs/yihuimind",
+      "outputsHref": "/docs?project=YihuiMind",
+      "accent": "yellow",
+      "emoji": "🧠",
+      "updatedAt": "2026-12-09",
+      "archived": false,
+      "previewDocs": [
+        "欢迎使用 YihuiMind",
+        "5 分钟快速开始",
+        "原生 MCP 协作协议"
+      ]
+    },
+    {
+      "id": "acme-studio",
+      "title": "Acme Studio",
+      "description": "示例独立 SaaS 产品：设计 Token 差异对比工具的路线图、白板与指标。",
+      "href": "/docs/acme-studio",
+      "docsHref": "/docs/acme-studio",
+      "outputsHref": "/docs?project=Acme+Studio",
+      "accent": "blue",
+      "emoji": "🎨",
+      "updatedAt": "2026-12-09",
+      "archived": false,
+      "previewDocs": [
+        "v2.4 发布路线图",
+        "系统架构白板（Excalidraw）",
+        "渠道转化示例数据（CSV）"
+      ]
+    },
+    {
+      "id": "nova-cli",
+      "title": "Nova CLI",
+      "description": "示例开发者命令行工具：本地工作流自动化与 MCP 桥接。",
+      "href": "/docs/nova-cli",
+      "docsHref": "/docs/nova-cli",
+      "outputsHref": "/docs?project=Nova+CLI",
+      "accent": "green",
+      "emoji": "⚡",
+      "updatedAt": "2026-12-08",
+      "archived": false,
+      "previewDocs": [
+        "Nova CLI 项目主页",
+        "v1.2 发布说明"
+      ]
+    },
+    {
+      "id": "daily-planning",
+      "title": "每周计划",
+      "description": "配合 /board 主线看板的周计划与复盘归档。",
+      "href": "/docs/daily-planning",
+      "docsHref": "/docs/daily-planning",
+      "outputsHref": "/board",
+      "accent": "pink",
+      "emoji": "🗓️",
+      "updatedAt": "2026-12-07",
+      "archived": false,
+      "previewDocs": [
+        "2026-12-07 周主线计划",
+        "每周计划归档"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "window": {
+    "from": "2026-11-09",
+    "to": "2026-12-08"
+  },
+  "totals": {
+    "visitors": 9726,
+    "sessions": 12449,
+    "views": 29879
+  },
+  "pages": [
+    {
+      "page_path": "/",
+      "views": 6240,
+      "visitors": 3120,
+      "bounce_rate": 0.34
+    },
+    {
+      "page_path": "/docs/quickstart",
+      "views": 3900,
+      "visitors": 2080,
+      "bounce_rate": 0.22
+    },
+    {
+      "page_path": "/changelog",
+      "views": 2340,
+      "visitors": 1300,
+      "bounce_rate": 0.28
+    },
+    {
+      "page_path": "/pricing",
+      "views": 1820,
+      "visitors": 1040,
+      "bounce_rate": 0.31
+    }
+  ],
+  "sources": [
+    {
+      "referrer_domain": "google.com",
+      "utm_source": "organic",
+      "views": 4680,
+      "visitors": 2470
+    },
+    {
+      "referrer_domain": "github.com",
+      "utm_source": "readme",
+      "views": 2860,
+      "visitors": 1612
+    },
+    {
+      "referrer_domain": "x.com",
+      "utm_source": "social",
+      "views": 2340,
+      "visitors": 1248
+    },
+    {
+      "referrer_domain": "threads.net",
+      "utm_source": "social",
+      "views": 1300,
+      "visitors": 754
+    }
+  ],
+  "devices": [
+    {
+      "device_type": "Desktop",
+      "browser": "Chrome",
+      "os": "macOS",
+      "views": 8320,
+      "visitors": 4160
+    },
+    {
+      "device_type": "Mobile",
+      "browser": "Safari",
+      "os": "iOS",
+      "views": 2600,
+      "visitors": 1352
+    }
+  ],
+  "countries": [
+    {
+      "country": "US",
+      "visitors": 2600
+    },
+    {
+      "country": "SG",
+      "visitors": 1092
+    },
+    {
+      "country": "JP",
+      "visitors": 936
+    },
+    {
+      "country": "DE",
+      "visitors": 728
+    },
+    {
+      "country": "GB",
+      "visitors": 624
+    }
+  ]
+}

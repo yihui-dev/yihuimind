@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "project": "nova-cli",
+  "items": [
+    {
+      "id": "nova-cli-launch-1",
+      "date": "2026-11-24",
+      "channel": "x",
+      "type": "launch",
+      "title": "发布 nova-cli 公开演示视频",
+      "url": "https://nova.example.com/changelog",
+      "status": "published",
+      "recordedAt": "2026-11-24T12:00:00Z",
+      "impact": null
+    },
+    {
+      "id": "nova-cli-launch-2",
+      "date": "2026-12-02",
+      "channel": "producthunt",
+      "type": "release",
+      "title": "发布 nova-cli 新版本更新日志",
+      "url": "https://nova.example.com/docs/quickstart",
+      "status": "published",
+      "recordedAt": "2026-12-02T12:00:00Z",
+      "impact": null
+    },
+    {
+      "id": "nova-cli-launch-3",
+      "date": "2026-12-07",
+      "channel": "threads",
+      "type": "post",
+      "title": "分享 nova-cli 架构复盘图文",
+      "url": "https://nova.example.com/",
+      "status": "published",
+      "recordedAt": "2026-12-07T12:00:00Z",
+      "impact": null
+    }
+  ]
+}

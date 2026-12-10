@@ -1,0 +1,45 @@
+{
+  "window": {
+    "from": "2026-11-09",
+    "to": "2026-12-07"
+  },
+  "queries": [
+    {
+      "query": "nova cli workflow",
+      "clicks": 372,
+      "impressions": 4030,
+      "ctr": 0.092,
+      "position": 4.2
+    },
+    {
+      "query": "agent native workspace mcp",
+      "clicks": 279,
+      "impressions": 3596,
+      "ctr": 0.078,
+      "position": 6.1
+    },
+    {
+      "query": "local first markdown board",
+      "clicks": 192,
+      "impressions": 2976,
+      "ctr": 0.065,
+      "position": 7.8
+    }
+  ],
+  "pages": [
+    {
+      "page": "https://nova.example.com/",
+      "clicks": 558,
+      "impressions": 7440,
+      "ctr": 0.075,
+      "position": 5.4
+    },
+    {
+      "page": "https://nova.example.com/docs/quickstart",
+      "clicks": 372,
+      "impressions": 4588,
+      "ctr": 0.081,
+      "position": 4.9
+    }
+  ]
+}

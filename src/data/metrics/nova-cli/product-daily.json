@@ -1,0 +1,217 @@
+{
+  "source": "Demo Product API",
+  "timezone": "UTC",
+  "status": "ok",
+  "rows": [
+    {
+      "date": "2026-11-09",
+      "signups": 12,
+      "first_generations": 7,
+      "purchases": 2,
+      "revenue_usd": 38
+    },
+    {
+      "date": "2026-11-10",
+      "signups": 14,
+      "first_generations": 9,
+      "purchases": 1,
+      "revenue_usd": 19
+    },
+    {
+      "date": "2026-11-11",
+      "signups": 16,
+      "first_generations": 10,
+      "purchases": 1,
+      "revenue_usd": 19
+    },
+    {
+      "date": "2026-11-12",
+      "signups": 17,
+      "first_generations": 11,
+      "purchases": 2,
+      "revenue_usd": 38
+    },
+    {
+      "date": "2026-11-13",
+      "signups": 18,
+      "first_generations": 11,
+      "purchases": 1,
+      "revenue_usd": 19
+    },
+    {
+      "date": "2026-11-14",
+      "signups": 17,
+      "first_generations": 11,
+      "purchases": 1,
+      "revenue_usd": 19
+    },
+    {
+      "date": "2026-11-15",
+      "signups": 16,
+      "first_generations": 10,
+      "purchases": 2,
+      "revenue_usd": 38
+    },
+    {
+      "date": "2026-11-16",
+      "signups": 15,
+      "first_generations": 9,
+      "purchases": 1,
+      "revenue_usd": 19
+    },
+    {
+      "date": "2026-11-17",
+      "signups": 14,
+      "first_generations": 9,
+      "purchases": 1,
+      "revenue_usd": 19
+    },
+    {
+      "date": "2026-11-18",
+      "signups": 13,
+      "first_generations": 8,
+      "purchases": 2,
+      "revenue_usd": 38
+    },
+    {
+      "date": "2026-11-19",
+      "signups": 12,
+      "first_generations": 7,
+      "purchases": 1,
+      "revenue_usd": 19
+    },
+    {
+      "date": "2026-11-20",
+      "signups": 12,
+      "first_generations": 7,
+      "purchases": 1,
+      "revenue_usd": 19
+    },
+    {
+      "date": "2026-11-21",
+      "signups": 13,
+      "first_generations": 8,
+      "purchases": 2,
+      "revenue_usd": 38
+    },
+    {
+      "date": "2026-11-22",
+      "signups": 15,
+      "first_generations": 9,
+      "purchases": 1,
+      "revenue_usd": 19
+    },
+    {
+      "date": "2026-11-23",
+      "signups": 17,
+      "first_generations": 11,
+      "purchases": 1,
+      "revenue_usd": 19
+    },
+    {
+      "date": "2026-11-24",
+      "signups": 19,
+      "first_generations": 12,
+      "purchases": 3,
+      "revenue_usd": 57
+    },
+    {
+      "date": "2026-11-25",
+      "signups": 21,
+      "first_generations": 13,
+      "purchases": 2,
+      "revenue_usd": 38
+    },
+    {
+      "date": "2026-11-26",
+      "signups": 22,
+      "first_generations": 14,
+      "purchases": 2,
+      "revenue_usd": 38
+    },
+    {
+      "date": "2026-11-27",
+      "signups": 23,
+      "first_generations": 14,
+      "purchases": 3,
+      "revenue_usd": 57
+    },
+    {
+      "date": "2026-11-28",
+      "signups": 23,
+      "first_generations": 14,
+      "purchases": 2,
+      "revenue_usd": 38
+    },
+    {
+      "date": "2026-11-29",
+      "signups": 23,
+      "first_generations": 14,
+      "purchases": 2,
+      "revenue_usd": 38
+    },
+    {
+      "date": "2026-11-30",
+      "signups": 22,
+      "first_generations": 14,
+      "purchases": 3,
+      "revenue_usd": 57
+    },
+    {
+      "date": "2026-12-01",
+      "signups": 20,
+      "first_generations": 12,
+      "purchases": 2,
+      "revenue_usd": 38
+    },
+    {
+      "date": "2026-12-02",
+      "signups": 19,
+      "first_generations": 12,
+      "purchases": 2,
+      "revenue_usd": 38
+    },
+    {
+      "date": "2026-12-03",
+      "signups": 18,
+      "first_generations": 11,
+      "purchases": 3,
+      "revenue_usd": 57
+    },
+    {
+      "date": "2026-12-04",
+      "signups": 18,
+      "first_generations": 11,
+      "purchases": 1,
+      "revenue_usd": 19
+    },
+    {
+      "date": "2026-12-05",
+      "signups": 19,
+      "first_generations": 12,
+      "purchases": 2,
+      "revenue_usd": 38
+    },
+    {
+      "date": "2026-12-06",
+      "signups": 20,
+      "first_generations": 12,
+      "purchases": 3,
+      "revenue_usd": 57
+    },
+    {
+      "date": "2026-12-07",
+      "signups": 22,
+      "first_generations": 14,
+      "purchases": 2,
+      "revenue_usd": 38
+    },
+    {
+      "date": "2026-12-08",
+      "signups": 24,
+      "first_generations": 15,
+      "purchases": 2,
+      "revenue_usd": 38
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" fill="none">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="620" rx="20" fill="#F8FAFC"/>
+  <rect x="0.75" y="0.75" width="1118.5" height="618.5" rx="19.25" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="44" y="54" class="sans" font-size="22" font-weight="700" fill="#0F172A">YihuiMind 架构全景 — 人类可视化驾驶舱 × 安全状态底座 × AI Agent 协议</text>
+  <text x="44" y="78" class="sans" font-size="13.5" fill="#475569">本地 Markdown &amp; Git 沉淀知识 · 内置 PGlite（可无缝切 PostgreSQL）管理实时状态 · 22 个原生 MCP 工具开放给任意 Agent</text>
+
+  <!-- LAYER 1 -->
+  <rect x="40" y="102" width="1040" height="196" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.25"/>
+  <rect x="56" y="116" width="176" height="24" rx="6" fill="#EFF6FF"/>
+  <text x="68" y="132" class="sans" font-size="11.5" font-weight="700" fill="#1D4ED8">01 · 人类可视化驾驶舱</text>
+  <text x="248" y="132" class="sans" font-size="12" fill="#64748B">Next.js 16 · 本地 :4400 · 中英双语切换 · 文档语音朗读 · 一键在 Obsidian / Cursor / VSCode 打开</text>
+
+  <g transform="translate(56, 152)">
+    <rect width="242" height="60" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <rect x="12" y="12" width="8" height="36" rx="4" fill="#1B47FF"/>
+    <text x="30" y="29" class="sans" font-size="14" font-weight="700" fill="#0F172A">首页驾驶舱</text>
+    <text x="210" y="29" class="mono" font-size="11" fill="#1D4ED8">/</text>
+    <text x="30" y="48" class="sans" font-size="11.5" fill="#64748B">今日主线、收件箱脉冲、项目目录</text>
+  </g>
+  <g transform="translate(310, 152)">
+    <rect width="242" height="60" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <rect x="12" y="12" width="8" height="36" rx="4" fill="#0EA5E9"/>
+    <text x="30" y="29" class="sans" font-size="14" font-weight="700" fill="#0F172A">周主线看板</text>
+    <text x="188" y="29" class="mono" font-size="11" fill="#0284C7">/board</text>
+    <text x="30" y="48" class="sans" font-size="11.5" fill="#64748B">周一至周日拖拽排期与逾期顺延</text>
+  </g>
+  <g transform="translate(564, 152)">
+    <rect width="242" height="60" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <rect x="12" y="12" width="8" height="36" rx="4" fill="#00339A"/>
+    <text x="30" y="29" class="sans" font-size="14" font-weight="700" fill="#0F172A">知识文档库</text>
+    <text x="194" y="29" class="mono" font-size="11" fill="#1E3A8A">/docs</text>
+    <text x="30" y="48" class="sans" font-size="11.5" fill="#64748B">MDX · ECharts · Excalidraw · 语音</text>
+  </g>
+  <g transform="translate(818, 152)">
+    <rect width="246" height="60" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <rect x="12" y="12" width="8" height="36" rx="4" fill="#6366F1"/>
+    <text x="30" y="29" class="sans" font-size="14" font-weight="700" fill="#0F172A">待拍板收件箱</text>
+    <text x="192" y="29" class="mono" font-size="11" fill="#4F46E5">/inbox</text>
+    <text x="30" y="48" class="sans" font-size="11.5" fill="#64748B">Agent 提案、外部信号与草稿审批</text>
+  </g>
+
+  <g transform="translate(56, 224)">
+    <rect width="242" height="60" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <rect x="12" y="12" width="8" height="36" rx="4" fill="#0284C7"/>
+    <text x="30" y="29" class="sans" font-size="14" font-weight="700" fill="#0F172A">个人时间线</text>
+    <text x="172" y="29" class="mono" font-size="11" fill="#0284C7">/timeline</text>
+    <text x="30" y="48" class="sans" font-size="11.5" fill="#64748B">按天记录版本上线与 Agent 产出</text>
+  </g>
+  <g transform="translate(310, 224)">
+    <rect width="242" height="60" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <rect x="12" y="12" width="8" height="36" rx="4" fill="#2563EB"/>
+    <text x="30" y="29" class="sans" font-size="14" font-weight="700" fill="#0F172A">Agent Skills</text>
+    <text x="184" y="29" class="mono" font-size="11" fill="#2563EB">/skills</text>
+    <text x="30" y="48" class="sans" font-size="11.5" fill="#64748B">可复用 SKILL.md 工作流登记册</text>
+  </g>
+  <g transform="translate(564, 224)">
+    <rect width="242" height="60" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+    <rect x="12" y="12" width="8" height="36" rx="4" fill="#94A3B8"/>
+    <text x="30" y="29" class="sans" font-size="14" font-weight="600" fill="#334155">营销排期看板</text>
+    <text x="166" y="29" class="mono" font-size="10.5" fill="#64748B">/marketing</text>
+    <text x="30" y="48" class="sans" font-size="11.5" fill="#64748B">可选模块 · 多平台内容预览与改期</text>
+  </g>
+  <g transform="translate(818, 224)">
+    <rect width="246" height="60" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+    <rect x="12" y="12" width="8" height="36" rx="4" fill="#94A3B8"/>
+    <text x="30" y="29" class="sans" font-size="14" font-weight="600" fill="#334155">项目指标看板</text>
+    <text x="170" y="29" class="mono" font-size="10.5" fill="#64748B">/dashboard</text>
+    <text x="30" y="48" class="sans" font-size="11.5" fill="#64748B">可选模块 · 流量漏斗与动作热力图</text>
+  </g>
+
+  <path d="M280 298 V324 M560 298 V324 M840 298 V324" stroke="#93C5FD" stroke-width="2.5"/>
+  <circle cx="280" cy="311" r="4" fill="#1B47FF"/>
+  <circle cx="560" cy="311" r="4" fill="#1B47FF"/>
+  <circle cx="840" cy="311" r="4" fill="#1B47FF"/>
+
+  <!-- LAYER 2 -->
+  <rect x="40" y="324" width="1040" height="132" rx="14" fill="#0F172A"/>
+  <rect x="56" y="338" width="204" height="24" rx="6" fill="#1E3A8A"/>
+  <text x="68" y="354" class="sans" font-size="11.5" font-weight="700" fill="#BFDBFE">02 · 安全状态与双模存储底座</text>
+  <text x="276" y="354" class="sans" font-size="12" fill="#94A3B8">默认零依赖本机开跑 · 一行环境变量随时无缝升级 PostgreSQL 与 Cloudflare R2 / S3</text>
+
+  <g transform="translate(56, 374)">
+    <rect width="242" height="66" rx="10" fill="#1E293B" stroke="#334155"/>
+    <text x="16" y="26" class="sans" font-size="13.5" font-weight="700" fill="#F8FAFC">本地纯文本知识库</text>
+    <text x="16" y="45" class="mono" font-size="11" fill="#93C5FD">content/docs/ · AGENTS.md</text>
+    <text x="16" y="59" class="sans" font-size="10.5" fill="#94A3B8">原生兼容 Git、Obsidian 与 Cursor</text>
+  </g>
+  <g transform="translate(310, 374)">
+    <rect width="242" height="66" rx="10" fill="#1E293B" stroke="#3B82F6" stroke-width="1.25"/>
+    <text x="16" y="26" class="sans" font-size="13.5" font-weight="700" fill="#F8FAFC">PGlite ↔ PostgreSQL</text>
+    <text x="16" y="45" class="mono" font-size="11" fill="#38BDF8">.yihuimind-data/ 或 DATABASE_URL</text>
+    <text x="16" y="59" class="sans" font-size="10.5" fill="#94A3B8">同一套 7 份迁移与中英文 GIN 搜索</text>
+  </g>
+  <g transform="translate(564, 374)">
+    <rect width="242" height="66" rx="10" fill="#1E293B" stroke="#334155"/>
+    <text x="16" y="26" class="sans" font-size="13.5" font-weight="700" fill="#F8FAFC">Agent 安全写护栏</text>
+    <text x="16" y="45" class="mono" font-size="11" fill="#93C5FD">expectedVersion · SAVEPOINT</text>
+    <text x="16" y="59" class="sans" font-size="10.5" fill="#94A3B8">乐观锁防覆盖、幂等防重复、全量审计</text>
+  </g>
+  <g transform="translate(818, 374)">
+    <rect width="246" height="66" rx="10" fill="#1E293B" stroke="#334155"/>
+    <text x="16" y="26" class="sans" font-size="13.5" font-weight="700" fill="#F8FAFC">大素材与 R2 / S3</text>
+    <text x="16" y="45" class="mono" font-size="11" fill="#38BDF8">media/ (Git 忽略) ↔ R2 / S3</text>
+    <text x="16" y="59" class="sans" font-size="10.5" fill="#94A3B8">大视频/截图不进 Git，支持流式播放</text>
+  </g>
+
+  <path d="M280 456 V482 M560 456 V482 M840 456 V482" stroke="#3B82F6" stroke-width="2.5"/>
+  <circle cx="280" cy="469" r="4" fill="#0EA5E9"/>
+  <circle cx="560" cy="469" r="4" fill="#0EA5E9"/>
+  <circle cx="840" cy="469" r="4" fill="#0EA5E9"/>
+
+  <!-- LAYER 3 -->
+  <rect x="40" y="482" width="1040" height="104" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <rect x="56" y="496" width="224" height="24" rx="6" fill="#EFF6FF"/>
+  <text x="68" y="512" class="sans" font-size="11.5" font-weight="700" fill="#1B47FF">03 · 原生 MCP 协议（22 个工具）</text>
+  <text x="296" y="512" class="sans" font-size="12" fill="#475569">本机 stdio 自动回环桥接（pnpm mcp:stdio） · 远程 Streamable HTTP（/mcp + Bearer 令牌）</text>
+
+  <g transform="translate(56, 532)">
+    <rect width="190" height="38" rx="9" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="95" y="24" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#1E3A8A">Claude Code</text>
+  </g>
+  <g transform="translate(260, 532)">
+    <rect width="190" height="38" rx="9" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="95" y="24" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#1E3A8A">OpenAI Codex</text>
+  </g>
+  <g transform="translate(464, 532)">
+    <rect width="190" height="38" rx="9" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="95" y="24" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#1E3A8A">Cursor / Windsurf</text>
+  </g>
+  <g transform="translate(668, 532)">
+    <rect width="190" height="38" rx="9" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="95" y="24" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#1E3A8A">Claude Desktop</text>
+  </g>
+  <g transform="translate(872, 532)">
+    <rect width="192" height="38" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="96" y="24" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#334155">任意 MCP 客户端 / CLI</text>
+  </g>
+</svg>

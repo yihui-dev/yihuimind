@@ -1,0 +1,56 @@
+[
+  {
+    "id": "demo-task-1",
+    "dayOffset": -2,
+    "title": "【YihuiMind】完成本地 PGlite 零依赖模式与 PostgreSQL 双模切换",
+    "projectTag": "YihuiMind",
+    "scope": "company",
+    "status": "done",
+    "sortOrder": 0
+  },
+  {
+    "id": "demo-task-2",
+    "dayOffset": -1,
+    "title": "【Acme Studio】完成 Design Token 差异高亮引擎核心测试",
+    "projectTag": "Acme Studio",
+    "scope": "company",
+    "status": "done",
+    "sortOrder": 0
+  },
+  {
+    "id": "demo-task-3",
+    "dayOffset": 0,
+    "title": "【YihuiMind】验证 Claude Code / Cursor 通过 stdio MCP 读写主线看板",
+    "projectTag": "YihuiMind",
+    "scope": "company",
+    "status": "in_progress",
+    "sortOrder": 0
+  },
+  {
+    "id": "demo-task-4",
+    "dayOffset": 0,
+    "title": "【Acme Studio】录制 v2.4 30 秒实机演示并归档至 media/videos/",
+    "projectTag": "Acme Studio",
+    "scope": "company",
+    "status": "todo",
+    "sortOrder": 1
+  },
+  {
+    "id": "demo-task-5",
+    "dayOffset": 1,
+    "title": "【Nova CLI】发布 v1.2 零配置 MCP 桥接并同步文档",
+    "projectTag": "Nova CLI",
+    "scope": "company",
+    "status": "todo",
+    "sortOrder": 0
+  },
+  {
+    "id": "demo-task-6",
+    "dayOffset": 2,
+    "title": "【个人内容】撰写 YihuiMind 开源架构分享长文与演示动图",
+    "projectTag": "个人内容",
+    "scope": "personal",
+    "status": "todo",
+    "sortOrder": 0
+  }
+]

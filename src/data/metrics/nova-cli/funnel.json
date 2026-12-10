@@ -1,0 +1,31 @@
+{
+  "source": "Demo Analytics",
+  "funnel_name": "核心转化漏斗",
+  "window_days": 7,
+  "steps": [
+    {
+      "key": "visit",
+      "name": "访问首页",
+      "current": 5720,
+      "previous": 4940
+    },
+    {
+      "key": "docs",
+      "name": "打开快速开始",
+      "current": 2470,
+      "previous": 2106
+    },
+    {
+      "key": "signup",
+      "name": "完成注册 / 安装",
+      "current": 336,
+      "previous": 276
+    },
+    {
+      "key": "paid",
+      "name": "付费升级",
+      "current": 41,
+      "previous": 31
+    }
+  ]
+}

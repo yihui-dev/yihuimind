@@ -1,0 +1,13 @@
+{
+  "updatedAt": "2026-12-09T18:00:00+08:00",
+  "threads": [
+    {
+      "threadId": "agent-demo-01",
+      "title": "Acme Studio v2.4 自动化回归测试与发布说明撰写",
+      "dispatchedAt": "2026-12-09T15:00:00+08:00",
+      "category": "工程交付",
+      "status": "active",
+      "summary": "正在校验 Token Diff 边界用例并更新文档索引。"
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "source": "Demo Analytics",
+  "timezone": "UTC",
+  "rows": [
+    {
+      "date": "2026-11-09",
+      "visitors": 260,
+      "sessions": 333,
+      "views": 799,
+      "engaged_sessions": 213,
+      "bounced_sessions": 120,
+      "avg_active_duration_ms": 92000
+    },
+    {
+      "date": "2026-11-10",
+      "visitors": 275,
+      "sessions": 352,
+      "views": 845,
+      "engaged_sessions": 225,
+      "bounced_sessions": 127,
+      "avg_active_duration_ms": 96500
+    },
+    {
+      "date": "2026-11-11",
+      "visitors": 289,
+      "sessions": 370,
+      "views": 888,
+      "engaged_sessions": 237,
+      "bounced_sessions": 133,
+      "avg_active_duration_ms": 101000
+    },
+    {
+      "date": "2026-11-12",
+      "visitors": 301,
+      "sessions": 385,
+      "views": 924,
+      "engaged_sessions": 246,
+      "bounced_sessions": 139,
+      "avg_active_duration_ms": 105500
+    },
+    {
+      "date": "2026-11-13",
+      "visitors": 310,
+      "sessions": 397,
+      "views": 953,
+      "engaged_sessions": 254,
+      "bounced_sessions": 143,
+      "avg_active_duration_ms": 110000
+    },
+    {
+      "date": "2026-11-14",
+      "visitors": 316,
+      "sessions": 404,
+      "views": 970,
+      "engaged_sessions": 259,
+      "bounced_sessions": 145,
+      "avg_active_duration_ms": 92000
+    },
+    {
+      "date": "2026-11-15",
+      "visitors": 318,
+      "sessions": 407,
+      "views": 977,
+      "engaged_sessions": 260,
+      "bounced_sessions": 147,
+      "avg_active_duration_ms": 96500
+    },
+    {
+      "date": "2026-11-16",
+      "visitors": 317,
+      "sessions": 406,
+      "views": 974,
+      "engaged_sessions": 260,
+      "bounced_sessions": 146,
+      "avg_active_duration_ms": 101000
+    },
+    {
+      "date": "2026-11-17",
+      "visitors": 313,
+      "sessions": 401,
+      "views": 962,
+      "engaged_sessions": 257,
+      "bounced_sessions": 144,
+      "avg_active_duration_ms": 105500
+    },
+    {
+      "date": "2026-11-18",
+      "visitors": 307,
+      "sessions": 393,
+      "views": 943,
+      "engaged_sessions": 252,
+      "bounced_sessions": 141,
+      "avg_active_duration_ms": 110000
+    },
+    {
+      "date": "2026-11-19",
+      "visitors": 300,
+      "sessions": 384,
+      "views": 922,
+      "engaged_sessions": 246,
+      "bounced_sessions": 138,
+      "avg_active_duration_ms": 92000
+    },
+    {
+      "date": "2026-11-20",
+      "visitors": 292,
+      "sessions": 374,
+      "views": 898,
+      "engaged_sessions": 239,
+      "bounced_sessions": 135,
+      "avg_active_duration_ms": 96500
+    },
+    {
+      "date": "2026-11-21",
+      "visitors": 286,
+      "sessions": 366,
+      "views": 878,
+      "engaged_sessions": 234,
+      "bounced_sessions": 132,
+      "avg_active_duration_ms": 101000
+    },
+    {
+      "date": "2026-11-22",
+      "visitors": 282,
+      "sessions": 361,
+      "views": 866,
+      "engaged_sessions": 231,
+      "bounced_sessions": 130,
+      "avg_active_duration_ms": 105500
+    },
+    {
+      "date": "2026-11-23",
+      "visitors": 280,
+      "sessions": 358,
+      "views": 859,
+      "engaged_sessions": 229,
+      "bounced_sessions": 129,
+      "avg_active_duration_ms": 110000
+    },
+    {
+      "date": "2026-11-24",
+      "visitors": 282,
+      "sessions": 361,
+      "views": 866,
+      "engaged_sessions": 231,
+      "bounced_sessions": 130,
+      "avg_active_duration_ms": 92000
+    },
+    {
+      "date": "2026-11-25",
+      "visitors": 287,
+      "sessions": 367,
+      "views": 881,
+      "engaged_sessions": 235,
+      "bounced_sessions": 132,
+      "avg_active_duration_ms": 96500
+    },
+    {
+      "date": "2026-11-26",
+      "visitors": 296,
+      "sessions": 379,
+      "views": 910,
+      "engaged_sessions": 243,
+      "bounced_sessions": 136,
+      "avg_active_duration_ms": 101000
+    },
+    {
+      "date": "2026-11-27",
+      "visitors": 308,
+      "sessions": 394,
+      "views": 946,
+      "engaged_sessions": 252,
+      "bounced_sessions": 142,
+      "avg_active_duration_ms": 105500
+    },
+    {
+      "date": "2026-11-28",
+      "visitors": 322,
+      "sessions": 412,
+      "views": 989,
+      "engaged_sessions": 264,
+      "bounced_sessions": 148,
+      "avg_active_duration_ms": 110000
+    },
+    {
+      "date": "2026-11-29",
+      "visitors": 337,
+      "sessions": 431,
+      "views": 1034,
+      "engaged_sessions": 276,
+      "bounced_sessions": 155,
+      "avg_active_duration_ms": 92000
+    },
+    {
+      "date": "2026-11-30",
+      "visitors": 352,
+      "sessions": 451,
+      "views": 1082,
+      "engaged_sessions": 289,
+      "bounced_sessions": 162,
+      "avg_active_duration_ms": 96500
+    },
+    {
+      "date": "2026-12-01",
+      "visitors": 366,
+      "sessions": 468,
+      "views": 1123,
+      "engaged_sessions": 300,
+      "bounced_sessions": 168,
+      "avg_active_duration_ms": 101000
+    },
+    {
+      "date": "2026-12-02",
+      "visitors": 378,
+      "sessions": 484,
+      "views": 1162,
+      "engaged_sessions": 310,
+      "bounced_sessions": 174,
+      "avg_active_duration_ms": 105500
+    },
+    {
+      "date": "2026-12-03",
+      "visitors": 388,
+      "sessions": 497,
+      "views": 1193,
+      "engaged_sessions": 318,
+      "bounced_sessions": 179,
+      "avg_active_duration_ms": 110000
+    },
+    {
+      "date": "2026-12-04",
+      "visitors": 394,
+      "sessions": 504,
+      "views": 1210,
+      "engaged_sessions": 323,
+      "bounced_sessions": 181,
+      "avg_active_duration_ms": 92000
+    },
+    {
+      "date": "2026-12-05",
+      "visitors": 396,
+      "sessions": 507,
+      "views": 1217,
+      "engaged_sessions": 324,
+      "bounced_sessions": 183,
+      "avg_active_duration_ms": 96500
+    },
+    {
+      "date": "2026-12-06",
+      "visitors": 396,
+      "sessions": 507,
+      "views": 1217,
+      "engaged_sessions": 324,
+      "bounced_sessions": 183,
+      "avg_active_duration_ms": 101000
+    },
+    {
+      "date": "2026-12-07",
+      "visitors": 392,
+      "sessions": 502,
+      "views": 1205,
+      "engaged_sessions": 321,
+      "bounced_sessions": 181,
+      "avg_active_duration_ms": 105500
+    },
+    {
+      "date": "2026-12-08",
+      "visitors": 386,
+      "sessions": 494,
+      "views": 1186,
+      "engaged_sessions": 316,
+      "bounced_sessions": 178,
+      "avg_active_duration_ms": 110000
+    }
+  ]
+}

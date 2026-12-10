@@ -1,0 +1,60 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-yihuimind}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-yihuimind}
+      POSTGRES_DB: ${POSTGRES_DB:-yihuimind}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - yihuimind_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-yihuimind} -d ${POSTGRES_DB:-yihuimind}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  bootstrap:
+    build: .
+    profiles: ["full"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-yihuimind}:${POSTGRES_PASSWORD:-yihuimind}@postgres:5432/${POSTGRES_DB:-yihuimind}
+    command: ["sh", "-c", "node scripts/platform/migrate.mjs && node dist/platform/seed.mjs"]
+    restart: "no"
+
+  app:
+    build: .
+    profiles: ["full"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      bootstrap:
+        condition: service_completed_successfully
+    # IMPORTANT: Published ONLY on host loopback (127.0.0.1).
+    # For any LAN or public deployment, DO NOT expose port 3000 with AUTH_MODE=none:
+    # set YIHUIMIND_AUTH_MODE=token + YIHUIMIND_SERVICE_TOKENS and remove YIHUIMIND_ALLOW_OPEN_NON_LOCAL.
+    ports:
+      - "127.0.0.1:${YIHUIMIND_PORT:-4400}:3000"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-yihuimind}:${POSTGRES_PASSWORD:-yihuimind}@postgres:5432/${POSTGRES_DB:-yihuimind}
+      YIHUIMIND_AUTH_MODE: ${YIHUIMIND_AUTH_MODE:-none}
+      YIHUIMIND_ALLOW_OPEN_NON_LOCAL: ${YIHUIMIND_ALLOW_OPEN_NON_LOCAL:-true}
+      YIHUIMIND_PUBLIC_URL: ${YIHUIMIND_PUBLIC_URL:-http://localhost:4400}
+      YIHUIMIND_MODULE_INBOX: ${YIHUIMIND_MODULE_INBOX:-true}
+      YIHUIMIND_MODULE_SKILLS: ${YIHUIMIND_MODULE_SKILLS:-true}
+      YIHUIMIND_MODULE_MARKETING: ${YIHUIMIND_MODULE_MARKETING:-true}
+      YIHUIMIND_MODULE_DASHBOARD: ${YIHUIMIND_MODULE_DASHBOARD:-true}
+      YIHUIMIND_LOCAL_CAPABILITIES: "false"
+    volumes:
+      - ./content:/app/content
+      - ./src/data:/app/src/data
+      - ./media:/app/media
+
+volumes:
+  yihuimind_pgdata:

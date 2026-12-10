@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "records": [
+    {
+      "recordId": "seed-post-01",
+      "projectId": "acme-studio",
+      "title": "Acme Studio v2.4: Visual Token Diff before every UI merge",
+      "scheduledIso": "2026-12-10T12:00:00.000Z",
+      "platforms": ["X (Twitter)", "Threads"],
+      "language": "英文 (English)",
+      "account": "Acme Studio @acme_studio",
+      "contentType": "图文 / 轮播图 (Carousel)",
+      "status": "待定时 / 待发布",
+      "bodyContent": "Shipped Acme Studio v2.4 today.\n\nCatch typography, color, and spacing token drift in 3 seconds before merging AI-authored UI PRs.",
+      "commentContent": "Try the interactive playground:\nhttps://acme.example.com/changelog",
+      "notes": "Seeded demo schedule record.",
+      "markdownPath": "content/docs/acme-studio/launch-roadmap.md",
+      "docUrl": "/docs/acme-studio/launch-roadmap"
+    },
+    {
+      "recordId": "seed-post-02",
+      "projectId": "nova-cli",
+      "title": "Zero-config stdio MCP setup in 90 seconds with Nova CLI v1.2",
+      "scheduledIso": "2026-12-11T12:00:00.000Z",
+      "platforms": ["X (Twitter)", "YouTube"],
+      "language": "英文 (English)",
+      "account": "Nova CLI @nova_cli",
+      "contentType": "短视频 / Reels / Shorts",
+      "status": "选题 / 待撰写",
+      "bodyContent": "Connect Claude Code, Cursor, and Codex to one shared local Postgres workspace via stdio MCP — zero cloud tokens required.",
+      "commentContent": "Quickstart guide:\nhttps://nova.example.com/docs/mcp",
+      "notes": "Seeded demo schedule record.",
+      "markdownPath": "content/docs/nova-cli/release-v1-2.md",
+      "docUrl": "/docs/nova-cli/release-v1-2"
+    }
+  ]
+}

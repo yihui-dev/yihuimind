@@ -1,0 +1,48 @@
+[
+  {
+    "id": "yihuimind",
+    "title": "YihuiMind",
+    "href": "/docs/yihuimind",
+    "accent": "yellow",
+    "emoji": "🧠"
+  },
+  {
+    "id": "acme-studio",
+    "title": "Acme Studio",
+    "href": "/docs/acme-studio",
+    "accent": "blue",
+    "emoji": "🎨",
+    "sidebarItems": [
+      {
+        "name": "可视化与数据资产",
+        "children": [
+          {
+            "name": "系统架构白板",
+            "url": "/docs/acme-studio/files/acme-studio-architecture-diagram"
+          },
+          {
+            "name": "渠道转化示例数据",
+            "url": "/docs/acme-studio/files/acme-studio-metrics-sample"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nova-cli",
+    "title": "Nova CLI",
+    "href": "/docs/nova-cli",
+    "accent": "green",
+    "emoji": "⚡"
+  },
+  {
+    "id": "daily-planning",
+    "title": "每周计划",
+    "href": "/docs/daily-planning",
+    "accent": "pink",
+    "emoji": "🗓️",
+    "sidebarItems": [
+      { "name": "主线看板", "url": "/board" }
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "audited_at": "2026-12-09",
+  "target": "acme.example.com",
+  "events": [
+    [
+      "page_view",
+      "ok",
+      "正常上报"
+    ],
+    [
+      "signup_completed",
+      "ok",
+      "正常上报"
+    ],
+    [
+      "checkout_succeeded",
+      "ok",
+      "正常上报"
+    ]
+  ]
+}

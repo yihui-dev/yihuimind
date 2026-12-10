@@ -1,0 +1,27 @@
+{
+  "updatedAt": "2026-12-09T18:00:00+08:00",
+  "optimizationActions": [
+    {
+      "actionId": "act-demo-01",
+      "priority": "P0",
+      "product": "Acme Studio",
+      "category": "着陆页转化",
+      "title": "在首屏补充 15 秒无配音 Token Diff 动图预览",
+      "evidence": "近 14 天文档页转化率（6.8%）显著高于纯文字首页（2.4%），访客更倾向先看真实界面再注册。",
+      "prescription": "在 Hero 区直接嵌入交互式 Before/After 对比卡片，并把 CTA 指向免登录在线沙盒。",
+      "humanStatus": "待拍板",
+      "createdAt": "2026-12-09T16:30:00+08:00"
+    },
+    {
+      "actionId": "act-demo-02",
+      "priority": "P1",
+      "product": "Nova CLI",
+      "category": "文档与入门",
+      "title": "为 Cursor / Codex 补充一键复制 mcp.json 配置片段",
+      "evidence": "过去一周安装文档跳出点集中在 MCP 凭证配置章节。",
+      "prescription": "默认推荐直连本地 PostgreSQL 的零配置 stdio 模式，将远程 Bearer Token 折叠为进阶选项。",
+      "humanStatus": "待拍板",
+      "createdAt": "2026-12-09T17:10:00+08:00"
+    }
+  ]
+}

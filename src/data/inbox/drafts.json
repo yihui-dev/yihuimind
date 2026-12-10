@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-12-09T18:00:00+08:00",
+  "drafts": [
+    {
+      "draftId": "draft-demo-01",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "title": "Acme Studio v2.4：3 秒揪出 AI 改代码时偷偷动过的 UI Token",
+      "account": "Acme Studio @acme_studio",
+      "platforms": ["Threads", "X (Twitter)"],
+      "language": "中英双语 (Bilingual)",
+      "content_type": "图文 / 对比演示",
+      "notes": "示例审稿草稿：批准后可直接一键排入 /marketing 看板（不会自动对外发布）。",
+      "assetType": "image",
+      "local_asset_path": "",
+      "bodyContent": "让 AI 重构前端组件最怕什么？逻辑全对，但圆角、间距和行高被悄悄改成了另一套风格。\n\nAcme Studio v2.4 新增了 Token Diff 视图：PR 合并前 3 秒高亮每一处字号/色值偏移，零心智负担守住设计系统。",
+      "commentContent": "在线体验沙盒与更新日志：\nhttps://acme.example.com/changelog",
+      "reviewStatus": "pending"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "syncedAt": "2026-12-09T18:00:00+08:00",
+  "p0Alerts": [
+    {
+      "id": "sig-demo-01",
+      "post_url": "https://example.com/community/mcp-workspace-thread",
+      "product": "YihuiMind",
+      "priority": "P0",
+      "author": "@indie_builder",
+      "posted_at": "2026-12-09T14:20:00Z",
+      "summary_zh": "开发者在讨论「如何让 Claude Code 安全读写个人周看板与 Obsidian 文档库而不把文件写乱」。",
+      "idea_for_us": "可以分享 YihuiMind 的 expectedVersion 乐观锁 + preview 干跑架构思路。",
+      "draftReply": "We hit the exact same problem running multi-agent workflows on local Markdown. Adding optimistic version locking + SAVEPOINT preview dry-runs on MCP writes solved 95% of clobbered edits.",
+      "isNewToday": true,
+      "triageStatus": "pending",
+      "metrics": { "views": 18400, "likes": 246, "replies": 34 }
+    }
+  ],
+  "p1Hooks": [
+    {
+      "id": "sig-demo-02",
+      "post_url": "https://example.com/community/design-token-diff",
+      "product": "Acme Studio",
+      "priority": "P1",
+      "author": "@frontend_lead",
+      "posted_at": "2026-12-09T09:10:00Z",
+      "summary_zh": "前端团队抱怨 AI 重构 UI 后经常静默改掉字号与间距 Token，评审很难肉眼发现。",
+      "idea_for_us": "整理一篇 30 秒实机对比案例，展示 Acme Studio v2.4 的视觉 Token Diff。",
+      "draftReply": null,
+      "isNewToday": true,
+      "triageStatus": "pending",
+      "metrics": { "views": 9200, "likes": 118, "replies": 19 }
+    }
+  ]
+}

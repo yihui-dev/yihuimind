@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 476 128" fill="none">
+  <defs>
+    <style>
+      .wm {
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+        font-size: 76px;
+        letter-spacing: -0.04em;
+      }
+    </style>
+  </defs>
+
+  <!-- 3x3 Modular Matrix Mark (Light Theme) -->
+  <g transform="translate(12, 13) scale(0.8)">
+    <rect x="8" y="8" width="32" height="32" rx="9" fill="#1D4ED8"/>
+    <rect x="48" y="8" width="32" height="32" rx="9" fill="#DBEAFE"/>
+    <rect x="88" y="8" width="32" height="32" rx="9" fill="#1D4ED8"/>
+
+    <rect x="8" y="48" width="32" height="32" rx="9" fill="#60A5FA"/>
+    <rect x="48" y="48" width="32" height="32" rx="16" fill="#1D4ED8"/>
+    <rect x="88" y="48" width="32" height="32" rx="9" fill="#60A5FA"/>
+
+    <rect x="8" y="88" width="32" height="32" rx="9" fill="#93C5FD"/>
+    <rect x="48" y="88" width="32" height="32" rx="9" fill="#EFF6FF"/>
+    <rect x="88" y="88" width="32" height="32" rx="9" fill="#93C5FD"/>
+  </g>
+
+  <!-- Crisp Two-Tone Wordmark -->
+  <text x="136" y="90" class="wm">
+    <tspan font-weight="600" fill="#64748B">Yihui</tspan><tspan font-weight="800" fill="#1D4ED8">Mind</tspan>
+  </text>
+</svg>

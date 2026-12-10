@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Format, Privacy, Test & Build
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: yihuimind
+          POSTGRES_PASSWORD: yihuimind
+          POSTGRES_DB: yihuimind_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U yihuimind -d yihuimind_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.32.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check (Typecheck, Format, Privacy, Local PGlite & Security Tests)
+        run: pnpm check
+
+      - name: Full Platform Tests (PostgreSQL + PGlite)
+        env:
+          TEST_DATABASE_URL: postgresql://yihuimind:yihuimind@127.0.0.1:5432/yihuimind_test
+        run: pnpm test:platform
+
+      - name: Production Build & Platform Bundles
+        run: pnpm build && pnpm build:platform-tools
+
+  docker:
+    name: Docker Image Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t yihuimind:ci .

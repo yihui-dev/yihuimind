@@ -1,0 +1,17 @@
+{
+  "source": "Demo Community",
+  "items": [
+    {
+      "date": "2026-12-08",
+      "kind": "praise",
+      "text": "Docker Compose 3 分钟就跑起来了，MCP 乐观锁设计很稳！",
+      "source": "GitHub"
+    },
+    {
+      "date": "2026-12-06",
+      "kind": "feature",
+      "text": "希望能支持自定义首页驾驶舱卡片顺序。",
+      "source": "Discord"
+    }
+  ]
+}

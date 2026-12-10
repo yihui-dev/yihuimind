@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "project": "acme-studio",
+  "items": [
+    {
+      "id": "acme-studio-launch-1",
+      "date": "2026-11-24",
+      "channel": "x",
+      "type": "launch",
+      "title": "发布 acme-studio 公开演示视频",
+      "url": "https://acme.example.com/changelog",
+      "status": "published",
+      "recordedAt": "2026-11-24T12:00:00Z",
+      "impact": null
+    },
+    {
+      "id": "acme-studio-launch-2",
+      "date": "2026-12-02",
+      "channel": "producthunt",
+      "type": "release",
+      "title": "发布 acme-studio 新版本更新日志",
+      "url": "https://acme.example.com/docs/quickstart",
+      "status": "published",
+      "recordedAt": "2026-12-02T12:00:00Z",
+      "impact": null
+    },
+    {
+      "id": "acme-studio-launch-3",
+      "date": "2026-12-07",
+      "channel": "threads",
+      "type": "post",
+      "title": "分享 acme-studio 架构复盘图文",
+      "url": "https://acme.example.com/",
+      "status": "published",
+      "recordedAt": "2026-12-07T12:00:00Z",
+      "impact": null
+    }
+  ]
+}

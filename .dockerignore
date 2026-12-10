@@ -1,0 +1,14 @@
+.git
+node_modules
+.next*
+.source
+dist
+.env*
+!.env.example
+*.log
+**/*.tsbuildinfo
+.DS_Store
+tmp
+temp
+.temp
+**/__pycache__

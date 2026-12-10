@@ -1,0 +1,45 @@
+{
+  "window": {
+    "from": "2026-11-09",
+    "to": "2026-12-07"
+  },
+  "queries": [
+    {
+      "query": "acme studio workflow",
+      "clicks": 570,
+      "impressions": 6175,
+      "ctr": 0.092,
+      "position": 4.2
+    },
+    {
+      "query": "agent native workspace mcp",
+      "clicks": 428,
+      "impressions": 5510,
+      "ctr": 0.078,
+      "position": 6.1
+    },
+    {
+      "query": "local first markdown board",
+      "clicks": 295,
+      "impressions": 4560,
+      "ctr": 0.065,
+      "position": 7.8
+    }
+  ],
+  "pages": [
+    {
+      "page": "https://acme.example.com/",
+      "clicks": 855,
+      "impressions": 11400,
+      "ctr": 0.075,
+      "position": 5.4
+    },
+    {
+      "page": "https://acme.example.com/docs/quickstart",
+      "clicks": 570,
+      "impressions": 7030,
+      "ctr": 0.081,
+      "position": 4.9
+    }
+  ]
+}

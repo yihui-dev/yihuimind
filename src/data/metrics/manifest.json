@@ -1,0 +1,16 @@
+{
+  "updatedAt": "2026-12-09T09:00:00+08:00",
+  "timezone_note": "演示数据集：所有指标均为虚构示例，方便快速体验项目看板与动作热力图。",
+  "sources": {
+    "acme-studio": {
+      "oa-daily": { "coveredThrough": "2026-12-08", "pulledAt": "2026-12-09T08:00:00Z", "cadence": "daily", "via": "demo-seed" },
+      "gsc-daily": { "coveredThrough": "2026-12-07", "pulledAt": "2026-12-09T08:00:00Z", "cadence": "daily", "via": "demo-seed" },
+      "product-daily": { "coveredThrough": "2026-12-08", "pulledAt": "2026-12-09T08:00:00Z", "cadence": "daily", "via": "demo-seed" }
+    },
+    "nova-cli": {
+      "oa-daily": { "coveredThrough": "2026-12-08", "pulledAt": "2026-12-09T08:00:00Z", "cadence": "daily", "via": "demo-seed" },
+      "gsc-daily": { "coveredThrough": "2026-12-07", "pulledAt": "2026-12-09T08:00:00Z", "cadence": "daily", "via": "demo-seed" },
+      "product-daily": { "coveredThrough": "2026-12-08", "pulledAt": "2026-12-09T08:00:00Z", "cadence": "daily", "via": "demo-seed" }
+    }
+  }
+}

@@ -1,0 +1,485 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 24px;
+}
+
+/*
+  项目 / 时间范围切换在滚动时必须一直可见：看板很长，翻到底部的漏斗或拆分时
+  还要能直接换项目，不然每次都得滚回顶部。.hub-body 是滚动容器，所以这里
+  sticky 到它的顶部；背景要不透明，否则下面的图表会透上来。
+*/
+.stickyBar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 -42px;
+  padding: 12px 42px 6px;
+  border-bottom: 1px solid var(--ym-line-soft);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.tabs {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--ym-line-soft);
+  border-radius: 999px;
+  background: var(--ym-card);
+}
+
+.tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 6px 14px;
+  color: var(--ym-muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tabs button.on {
+  background: var(--ym-paper);
+  color: var(--ym-ink);
+  font-weight: 650;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: var(--ym-paper);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.fresh {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid var(--ym-line-soft);
+  border-radius: 999px;
+  background: var(--ym-card);
+  color: var(--ym-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ym-subtle);
+}
+
+.badgeOa::before { background: #2a78d6; }
+.badgeSeo::before { background: var(--ym-green); }
+.badgeAsc::before { background: var(--ym-ink); }
+.badgeApp::before { background: #eb6834; }
+.badgeAct::before { background: var(--ym-pink); }
+.badgeStale::before { background: var(--ym-yellow); }
+
+.note {
+  margin: 4px 0 0;
+  color: var(--ym-subtle);
+  font-size: 12px;
+}
+
+.sub {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0 0;
+}
+
+.sub button {
+  border: 1px solid var(--ym-line);
+  border-radius: 8px;
+  background: var(--ym-paper);
+  padding: 5px 12px;
+  color: var(--ym-muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sub button.on {
+  border-color: var(--ym-ink);
+  color: var(--ym-ink);
+  font-weight: 650;
+}
+
+.h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.h2 small {
+  color: var(--ym-subtle);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+  gap: 8px;
+}
+
+.kpi {
+  border: 1px solid var(--ym-line);
+  border-radius: 12px;
+  background: var(--ym-paper);
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.kpiLabel {
+  overflow: hidden;
+  color: var(--ym-muted);
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kpiValue {
+  margin: 1px 0;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.kpiDelta {
+  color: var(--ym-muted);
+  font-size: 11.5px;
+}
+
+.up { color: #006300; }
+.down { color: #b42318; }
+
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 12px;
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.card {
+  min-width: 0;
+  border: 1px solid var(--ym-line);
+  border-radius: 12px;
+  background: var(--ym-paper);
+  padding: 12px 14px;
+}
+
+.cardTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+/* 窄卡片里标题和右侧说明挤不下时整体换行，而不是把标题折成两行。 */
+.cardTitle > span:first-child {
+  white-space: nowrap;
+}
+
+.cardTitle .right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ym-subtle);
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+.empty {
+  padding: 14px 4px;
+  color: var(--ym-subtle);
+  font-size: 12.5px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid var(--ym-line);
+  border-radius: 999px;
+  color: var(--ym-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.pillOk { border-color: #9bd39b; color: #006300; }
+.pillWarn { border-color: #e6c46b; color: #8a5a00; }
+.pillMiss { border-color: #efb1a8; color: #b42318; }
+
+.actions {
+  display: grid;
+  /* 热力图 13 周宽度是定的，多给也只是留白；把余量让给动作列表，
+     那边的标题长、原先 340px 每条都要折三行。 */
+  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.actionList {
+  display: grid;
+  gap: 6px;
+  max-height: 300px;
+  overflow: auto;
+}
+
+.actionItem {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 8px;
+  border: 1px solid var(--ym-line-soft);
+  border-radius: 10px;
+  background: var(--ym-card);
+  padding: 7px 9px;
+}
+
+.actionItem img {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  opacity: 0.85;
+}
+
+.actionTitle {
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.actionTitle a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.actionTitle a:hover {
+  text-decoration: underline;
+}
+
+.actionMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+  color: var(--ym-subtle);
+  font-size: 11px;
+}
+
+.actionEffect {
+  margin-top: 3px;
+  font-size: 11.5px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--ym-line);
+  border-radius: 999px;
+  background: var(--ym-paper);
+  padding: 2px 8px;
+  font-size: 11.5px;
+}
+
+.chip img {
+  width: 12px;
+  height: 12px;
+}
+
+.hint {
+  border: 1px dashed var(--ym-line);
+  border-radius: 8px;
+  padding: 4px 10px;
+  color: var(--ym-muted);
+  font-size: 12px;
+}
+
+.feedbackList {
+  display: grid;
+  gap: 8px;
+}
+
+.feedbackItem {
+  border: 1px solid var(--ym-line-soft);
+  border-radius: 10px;
+  background: var(--ym-card);
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.feedbackMeta {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 3px;
+  color: var(--ym-subtle);
+  font-size: 11px;
+}
+
+.code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+  顶部两组控件各自带一个说明标签。它们管的不是同一件事——「区间」管总览 / 趋势 /
+  漏斗 / 拆分，「单日」只管最上面那一块——所以不能长得像一组单选。
+*/
+.ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ctlLabel {
+  color: var(--ym-subtle);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+/*
+  单日选择器刻意做成方角输入框的样子：区间是 999px 的胶囊组、有「选中」的那一颗，
+  这里是 9px 圆角、没有选中态，扫一眼就知道两者不是同一种控件。
+*/
+.dayPick {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--ym-line);
+  border-radius: 9px;
+  background: var(--ym-paper);
+  overflow: hidden;
+}
+
+.dayPick button {
+  align-self: stretch;
+  border: 0;
+  background: transparent;
+  padding: 0 9px;
+  color: var(--ym-muted);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dayPick button:first-child { border-right: 1px solid var(--ym-line-soft); }
+.dayPick button:last-child { border-left: 1px solid var(--ym-line-soft); }
+
+.dayPick button:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.dayPick button:not(:disabled):hover {
+  background: var(--ym-card);
+  color: var(--ym-ink);
+}
+
+.dayPick input[type='date'] {
+  border: 0;
+  background: transparent;
+  padding: 5px 8px;
+  color: var(--ym-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.dayPick input[type='date']:focus-visible {
+  outline: 2px solid #2a78d6;
+  outline-offset: -2px;
+}
+
+.dayLatest {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #2a78d6;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dayLatest:hover { text-decoration: underline; }
+
+.dayLatestOn {
+  color: var(--ym-subtle);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .stickyBar {
+    margin: 0 -16px;
+    padding: 10px 16px 6px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 热力图格子：hover 时轻微提亮，选中态由内联 stroke 表达（颜色是数据，不能只靠边框）。 */
+.heatCell {
+  transition: opacity 0.12s ease;
+}
+
+.heatCell:hover {
+  opacity: 0.72;
+}

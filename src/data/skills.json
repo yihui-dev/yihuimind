@@ -1,0 +1,29 @@
+{
+  "source": {
+    "updatedAt": "2026-12-09",
+    "canonicalPath": "content/skills"
+  },
+  "skills": [
+    {
+      "id": "weekly-review",
+      "name": "weekly-review",
+      "category": "规划与复盘",
+      "summary": "自动汇总本周主线看板完成项、时间线里程碑，并生成下周聚焦提案。",
+      "path": "content/skills/weekly-review/SKILL.md"
+    },
+    {
+      "id": "doc-writer",
+      "name": "doc-writer",
+      "category": "知识沉淀",
+      "summary": "按 YihuiMind 结构撰写项目文档，自动运行 doc:add 写入检索索引与侧边栏。",
+      "path": "content/skills/doc-writer/SKILL.md"
+    },
+    {
+      "id": "launch-checklist",
+      "name": "launch-checklist",
+      "category": "产品发布",
+      "summary": "串联发布说明、待审社媒草稿与时间线节点，全程保留人类拍板闸门。",
+      "path": "content/skills/launch-checklist/SKILL.md"
+    }
+  ]
+}

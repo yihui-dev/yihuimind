@@ -1,0 +1,21 @@
+{
+  "name": "YihuiMind",
+  "short_name": "YihuiMind",
+  "description": "Agent-Native personal workspace: Markdown knowledge base, mainline board, timeline, inbox, and native MCP.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f5f3",
+  "theme_color": "#f5f5f3",
+  "orientation": "any",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

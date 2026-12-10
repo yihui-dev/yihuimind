@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-09T20:30:00+08:00",
+  "entries": [
+    {
+      "id": "tl-20261207-1030-demo01",
+      "date": "2026-12-07",
+      "time": "10:30",
+      "project": "YihuiMind",
+      "category": "milestone",
+      "title": "确定 YihuiMind 开源 MVP 架构与三层解耦边界",
+      "summary": "抽离集中配置文件 yihuimind.config.ts，将引擎与工作区数据彻底分离。",
+      "links": [
+        { "label": "架构说明", "url": "http://localhost:4400/docs/yihuimind/architecture" }
+      ],
+      "tags": ["YihuiMind", "OpenSource"],
+      "createdAt": "2026-12-07T10:30:00+08:00"
+    },
+    {
+      "id": "tl-20261208-1520-demo02",
+      "date": "2026-12-08",
+      "time": "15:20",
+      "project": "Acme Studio",
+      "category": "dev",
+      "title": "完成 Acme Studio v2.4 Token Diff 对比视图",
+      "summary": "支持颜色、字号与间距三类 Token 变更高亮，回归测试全绿。",
+      "links": [
+        { "label": "发布路线图", "url": "http://localhost:4400/docs/acme-studio/launch-roadmap" }
+      ],
+      "tags": ["Acme Studio", "v2.4"],
+      "createdAt": "2026-12-08T15:20:00+08:00"
+    },
+    {
+      "id": "tl-20261208-1900-demo03",
+      "date": "2026-12-08",
+      "time": "19:00",
+      "project": "Nova CLI",
+      "category": "release",
+      "title": "发布 Nova CLI v1.2 零配置 stdio MCP 桥接",
+      "summary": "支持直接连接本地 PostgreSQL，3 分钟接入 Claude Code 与 Cursor。",
+      "links": [
+        { "label": "发布说明", "url": "http://localhost:4400/docs/nova-cli/release-v1-2" }
+      ],
+      "tags": ["Nova CLI", "MCP"],
+      "createdAt": "2026-12-08T19:00:00+08:00"
+    },
+    {
+      "id": "tl-20261209-1400-demo04",
+      "date": "2026-12-09",
+      "time": "14:00",
+      "project": "内容与写作",
+      "category": "content",
+      "title": "完成开源首发演示脚本与 3 组社交排期草稿",
+      "summary": "已放入 /inbox 与 /marketing 等待最终审稿确认。",
+      "links": [],
+      "tags": ["Launch", "Content"],
+      "createdAt": "2026-12-09T14:00:00+08:00"
+    },
+    {
+      "id": "tl-20261209-2030-demo05",
+      "date": "2026-12-09",
+      "time": "20:30",
+      "project": "YihuiMind",
+      "category": "release",
+      "title": "通过 Docker Compose 一键启动与全路由冒烟验收",
+      "summary": "PostgreSQL 迁移、示例数据导入、MCP 读写与所有核心视图均通过验证。",
+      "links": [
+        { "label": "5 分钟快速开始", "url": "http://localhost:4400/docs/yihuimind/quickstart" }
+      ],
+      "tags": ["Docker", "Release"],
+      "createdAt": "2026-12-09T20:30:00+08:00"
+    },
+    {
+      "id": "tl-20261210-1430-demo06",
+      "date": "2026-12-10",
+      "time": "14:30",
+      "project": "YihuiMind",
+      "category": "release",
+      "title": "发布 YihuiMind v0.1.0 开源版（零依赖 PGlite + 22 个原生 MCP 工具）",
+      "summary": "支持 30 秒本地跑通、一键切换 PostgreSQL 与 Cloudflare R2，且全链路通过安全与隐私自检。",
+      "links": [
+        { "label": "欢迎使用 YihuiMind", "url": "http://localhost:4400/docs/yihuimind" }
+      ],
+      "tags": ["v0.1.0", "OpenSource", "MCP"],
+      "createdAt": "2026-12-10T14:30:00+08:00"
+    }
+  ]
+}
