@@ -10,17 +10,19 @@
   let busy = false;
   let lastPageAt = 0;
   const isBookmarks = url => {
-    try { const u = new URL(url, location.origin); return u.origin === location.origin && /\/graphql\/[^/]+\/Bookmarks$/.test(u.pathname); } catch { return false; }
+    try { const u = new URL(url, location.origin); return ['https://x.com', 'https://api.x.com'].includes(u.origin) && /\/graphql\/[^/]+\/(Bookmarks|BookmarkTimeline)$/.test(u.pathname); } catch { return false; }
   };
   const send = data => window.postMessage({ source: 'ym-x-page', ...data }, location.origin);
   function capture(url, init, payload) {
     try {
       const u = new URL(url, location.origin);
       const vars = JSON.parse(u.searchParams.get('variables') || '{}');
-      if (vars.cursor) return; // Only the first page is a valid fresh incremental starting point.
+      // X now server-renders the first page, so the first request we see may already carry a cursor.
+      // It still provides the request shape; the first page is then fetched without a cursor.
+      if (vars.cursor && template) return;
       template = { url: u.href, init };
       lastPageAt = Date.now();
-      firstPage = payload;
+      firstPage = vars.cursor ? null : payload;
       send({ type: 'READY' });
     } catch { /* Do not interfere with X. */ }
   }
@@ -62,11 +64,11 @@
     }
     busy = true;
     try {
-      if (command.initial && !command.cursor) {
+      if (command.initial && !command.cursor && firstPage) {
         send({ type: 'PAGE', requestId: command.requestId, payload: firstPage });
       } else {
         if (template.init.method !== 'GET') throw new Error('X 收藏请求方式变化，已停止');
-        if (Date.now() - lastPageAt < 15000) throw new Error('分页过快，已停止；请稍后再试');
+        if (!command.initial && Date.now() - lastPageAt < 15000) throw new Error('分页过快，已停止；请稍后再试');
         const url = new URL(template.url);
         const variables = JSON.parse(url.searchParams.get('variables'));
         if (command.cursor) variables.cursor = command.cursor; else delete variables.cursor;

@@ -47,7 +47,9 @@ function mergeServiceTokens(existingRaw, extraEntry) {
   return JSON.stringify([...list, extraEntry]);
 }
 
-const port = Number(process.env.LOCAL_PORT ?? process.env.PORT ?? 4400);
+const port = Number(
+  process.env.YIHUIMIND_PORT ?? process.env.LOCAL_PORT ?? process.env.PORT ?? 4400,
+);
 const upstreamPort = Number(process.env.LOCAL_UPSTREAM_PORT ?? port + 1);
 const secret = randomBytes(48).toString('hex');
 const dbInfo = resolveLocalDbInfo();
@@ -93,6 +95,15 @@ function cleanupBridge() {
 }
 
 const proxy = createLoopbackProxy({ port, upstreamPort, secret });
+proxy.on('error', (error) => {
+  cleanupBridge();
+  console.error(
+    error.code === 'EADDRINUSE'
+      ? `\n端口 ${port} 已被占用，换一个端口即可 / Port ${port} is in use, pick another:\n  YIHUIMIND_PORT=4500 pnpm dev\n`
+      : error,
+  );
+  process.exit(1);
+});
 proxy.listen(port, '127.0.0.1', () => {
   const dbLabel =
     dbInfo.mode === 'postgres' ? 'PostgreSQL (DATABASE_URL)' : `local PGlite (${dbInfo.dataDir})`;

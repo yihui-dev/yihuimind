@@ -31,10 +31,18 @@ if (!isLoopbackBindHost(host) && authMode === 'none' && !allowOpenNonLocal) {
   process.exit(1);
 }
 
+// `pnpm start` on this machine only should work without a .env file, like `pnpm dev` does.
+// Any explicit auth setting wins, and the app still rejects non-loopback hosts and proxied requests.
+const hasAuthConfig = Boolean(
+  authMode || process.env.YIHUIMIND_SERVICE_TOKENS || process.env.YIHUIMIND_ACCESS_ISSUER,
+);
+const openLocally = isLoopbackBindHost(host) && !hasAuthConfig;
+
 const childEnv = {
   ...process.env,
   HOSTNAME: host,
   YIHUIMIND_BIND_HOST: host,
+  ...(openLocally ? { YIHUIMIND_AUTH_MODE: 'none' } : {}),
 };
 
 console.log(`YihuiMind production server listening on http://${host}:${port}`);

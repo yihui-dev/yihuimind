@@ -115,7 +115,17 @@ extensionApi.runtime.onMessage.addListener((message, sender, respond) => {
       }
       return { ok: true };
     }
-    // Only our popup can initiate/stop runs. X content scripts may only signal READY.
+    if (message.type === 'HELLO' || message.type === 'NO_ENDPOINT') {
+      const state = await readState();
+      const waiting = state?.status === 'waiting' && state.tabId === sender.tab?.id && !state.stop;
+      if (waiting && message.type === 'NO_ENDPOINT') {
+        state.status = 'error'; state.updatedAt = Date.now();
+        state.message = '没等到 X 的收藏接口。请确认停在 Bookmarks 标签；收藏不足一页（约 20 条）时 X 不会请求接口，暂时无法同步';
+        await saveState(state);
+      }
+      return { waiting };
+    }
+    // Only our popup can initiate/stop runs. X content scripts may only signal page state.
     if (sender.url?.split('#')[0] !== extensionApi.runtime.getURL('popup.html')) throw new Error('不允许此调用');
     if (message.type === 'STATUS') {
       const state = await readState();

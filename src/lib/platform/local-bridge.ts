@@ -66,7 +66,9 @@ export async function findActiveLocalBridge(dataDir?: string): Promise<LocalBrid
     // No valid runtime.json bridge file; try open-auth loopback fallback below.
   }
 
-  const fallbackPort = Number(process.env.LOCAL_PORT ?? process.env.PORT ?? 4400);
+  const fallbackPort = Number(
+    process.env.YIHUIMIND_PORT ?? process.env.LOCAL_PORT ?? process.env.PORT ?? 4400,
+  );
   if (Number.isInteger(fallbackPort) && fallbackPort > 0 && fallbackPort < 65536) {
     const fallbackUrl = `http://127.0.0.1:${fallbackPort}`;
     const health = await probeHealth(fallbackUrl, 600);

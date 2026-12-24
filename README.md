@@ -42,7 +42,7 @@
 **YihuiMind 把「人的可视化驾驶舱」和「AI Agent 的安全协议层」放在同一个本地仓库里**：
 
 - **零安装开箱即用**：内置嵌入式 **PGlite（PostgreSQL WASM）**，无需安装 Docker 或配置 `.env`，`pnpm install && pnpm dev` 30 秒直接跑起来。
-- **Fork 即可改成你的专属工作台**：YihuiMind 源自作者日常真实跑了一年多的个人操作系统。你可以直接 Fork 本仓库，运行一条 `pnpm workspace:init --name "YourMind"`，一键清空演示数据并改成你自己的名字与项目。
+- **一份能直接改的模板**：YihuiMind 源自作者每天在用的个人工作台。复制一份到自己的仓库，运行一条 `pnpm workspace:init --name "YourMind"`，一键清空演示数据并改成你自己的名字与项目。
 - **原生 MCP + 生产级写保护**：内置 22 个 MCP 工具，所有写入强制校验**乐观锁（`expectedVersion`）**、**幂等键（`idempotencyKey`）**、**`SAVEPOINT` 干跑预览**与**完整审计日志**。
 
 ---
@@ -103,7 +103,7 @@ pnpm install
 pnpm dev
 ```
 
-浏览器打开 **`http://localhost:4400`** 即可直接体验！首次启动会自动在 `.yihuimind-data/pgdata` 初始化本地 PGlite 数据库、执行全部迁移并写入完整演示工作区。
+浏览器打开 **`http://localhost:4400`** 即可直接体验！端口被占用时用 `YIHUIMIND_PORT=4500 pnpm dev`。首次启动会自动在 `.yihuimind-data/pgdata` 初始化本地 PGlite 数据库、执行全部迁移并写入完整演示工作区。
 
 ### 或者，把下面这句话直接发给你的 AI Agent
 
@@ -111,11 +111,23 @@ pnpm dev
 
 ---
 
-## Fork 后改成你自己的名字
+## 存到你自己的仓库（一定选私有）
+
+你写的笔记、录音和计划都会存进 `content/` 与 `src/data/`，跟着 Git 一起提交。**直接点 Fork 得到的仓库是公开的，所有人都能看到。** 请这样做：
+
+1. 点仓库右上角 **Use this template → Create a new repository**
+2. 可见性选 **Private**
+3. 克隆你自己的仓库，再开始写内容
+
+只在本机用、不推送到 GitHub，也完全可以。密钥放 `.env.local`，它不会进 Git。
+
+---
+
+## 改成你自己的名字
 
 YihuiMind 的所有品牌名、模块开关、时区、时间线分类和项目预设都集中在一个文件里：**[`yihuimind.config.ts`](./yihuimind.config.ts)**。
 
-体验完演示数据后，运行一条命令即可清空演示内容，并初始化成属于你自己的个人工作台：
+体验完演示数据后，先停掉 `pnpm dev`，再运行一条命令清空演示内容，初始化成你自己的工作台（会删掉示例文档和本地数据库，开始写自己的内容后不要再运行）：
 
 ```bash
 pnpm workspace:init \

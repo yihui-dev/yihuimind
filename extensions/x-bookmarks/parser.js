@@ -1,4 +1,39 @@
 // Parse only entries in the Bookmarks timeline, never the recommendations or quoted tweets as separate bookmarks.
+// X serves two response shapes: the original one, and the 2026 web client's snake_case one. The latter
+// is mapped onto the original shape so there is a single parsing path below.
+function normalizeTweet(result) {
+  const tweet = result?.tweet || result;
+  if (!tweet?.details) return result;
+  const media = tweet.media_entities2 || [];
+  return {
+    ...tweet,
+    legacy: {
+      ...tweet.legacy,
+      full_text: tweet.details.full_text,
+      created_at: tweet.details.created_at_ms ? new Date(Number(tweet.details.created_at_ms)).toISOString() : null,
+      entities: { urls: tweet.url_entities || [], media },
+      extended_entities: { media },
+    },
+    quoted_status_result: { result: normalizeTweet(tweet.quoted_tweet_results?.result) },
+  };
+}
+function normalizeEntry(entry) {
+  const content = entry.content;
+  const item = content?.itemContent;
+  return {
+    ...entry,
+    entryId: entry.entryId ?? entry.entry_id,
+    sortIndex: entry.sortIndex ?? entry.sort_index,
+    content: content && {
+      ...content,
+      cursorType: content.cursorType ?? content.cursor_type,
+      stopOnEmptyResponse: content.stopOnEmptyResponse ?? content.stop_on_empty_response,
+      ...(item && { itemContent: { ...item, tweet_results: item.tweet_results && { ...item.tweet_results, result: normalizeTweet(item.tweet_results.result) } } }),
+    },
+  };
+}
+const isEnd = i => (i.type ?? i.__typename) === 'TimelineTerminateTimeline';
+
 export function parseBookmarkPage(payload) {
   if (Array.isArray(payload?.errors) && payload.errors.length) throw new Error('X 返回接口错误，本次同步已停止');
   let instructions;
@@ -9,10 +44,10 @@ export function parseBookmarkPage(payload) {
   }
   find(payload?.data);
   if (!instructions) throw new Error('X 收藏接口格式变化，已停止以免漏存');
-  if (!instructions.some(i => Array.isArray(i.entries) || i.entry || i.type === 'TimelineTerminateTimeline')) throw new Error('未识别到收藏列表，已停止');
-  const entries = instructions.flatMap(i => i.entries || (i.entry ? [i.entry] : []));
+  if (!instructions.some(i => Array.isArray(i.entries) || i.entry || isEnd(i))) throw new Error('未识别到收藏列表，已停止');
+  const entries = instructions.flatMap(i => i.entries || (i.entry ? [i.entry] : [])).map(normalizeEntry);
   let cursor = null;
-  let explicitEnd = instructions.some(i => i.type === 'TimelineTerminateTimeline' && i.direction === 'Bottom');
+  let explicitEnd = instructions.some(i => isEnd(i) && i.direction === 'Bottom');
   const items = [];
   const unavailable = [];
   const recordUnavailable = (entry, reason) => {
@@ -44,7 +79,7 @@ export function parseBookmarkPage(payload) {
     const quoted = quote?.tweet || quote;
     const quotedNote = quoted?.note_tweet?.note_tweet_results?.result;
     let text = note?.text || legacy.full_text || '';
-    if (article) text = [text, article.title, article.plain_text || article.preview_text].filter(Boolean).join('\n\n');
+    if (article) text = [text, text.includes(article.title) ? '' : article.title, article.plain_text || article.preview_text].filter(Boolean).join('\n\n');
     for (const link of [...(legacy.entities?.urls || []), ...(note?.entity_set?.urls || [])]) {
       if (link.url && link.expanded_url) text = text.split(link.url).join(link.expanded_url);
     }
@@ -64,6 +99,7 @@ export function parseBookmarkPage(payload) {
   // A cursor with no tweets is not treated as the end (could be unavailable entries).
   explicitEnd ||= cursor === null;
   const empty = !items.length && !unavailable.length;
+  explicitEnd ||= empty && entries.some(entry => entry.content?.cursorType === 'Bottom' && entry.content.stopOnEmptyResponse);
   if (empty && entries.some(entry => !entry.content?.cursorType)) throw new Error('空页包含未知条目，已停止以免漏存');
   return { items, unavailable, cursor, end: explicitEnd, empty };
 }

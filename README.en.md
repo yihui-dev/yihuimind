@@ -41,7 +41,7 @@
 **YihuiMind bridges both worlds**:
 
 1. **Zero-install local start**: Embedded **PGlite** runs out of the box with no Docker and no `.env` file.
-2. **Fork & make it yours**: Run `pnpm workspace:init --name "YourMind"` to wipe demo records and rebrand the workspace for your own projects in seconds.
+2. **Make it yours**: Run `pnpm workspace:init --name "YourMind"` to wipe demo records and rebrand the workspace for your own projects in seconds.
 3. **Agent-safe by design**: 22 native MCP tools backed by optimistic locking (`expectedVersion`), idempotency keys (`idempotencyKey`), `SAVEPOINT` dry-run previews, and immutable `change_events` audit logs.
 4. **Local-first security**: Both `pnpm dev` and `pnpm start` bind exclusively to `127.0.0.1` and reject forged `Host` headers.
 
@@ -58,9 +58,13 @@ pnpm install
 pnpm dev
 ```
 
-Open **`http://localhost:4400`** in your browser. On first boot, YihuiMind automatically initializes embedded PGlite at `.yihuimind-data/pgdata`, applies all migrations, and seeds a starter workspace.
+Open **`http://localhost:4400`** in your browser (port taken? run `YIHUIMIND_PORT=4500 pnpm dev`). On first boot, YihuiMind automatically initializes embedded PGlite at `.yihuimind-data/pgdata`, applies all migrations, and seeds a starter workspace.
 
-### Fork & Rebrand for Yourself
+### Keep Your Copy Private
+
+Your notes and plans live in `content/` and `src/data/` and are committed to Git. **A direct fork of this repository is public.** Use **Use this template → Create a new repository → Private** instead, or simply keep it on your machine. Put secrets in the Git-ignored `.env.local`.
+
+### Rebrand for Yourself
 
 Customize brand name, modules, timezone, skills, and project presets in [`yihuimind.config.ts`](./yihuimind.config.ts), or run:
 

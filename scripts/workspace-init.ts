@@ -91,6 +91,16 @@ function parseArgs(argv: string[]): InitOptions {
   return opts;
 }
 
+/** Without --locale, keep the language the workspace already uses. */
+function currentLocale(root: string): 'en' | 'zh' {
+  try {
+    const source = fsSync.readFileSync(path.join(root, 'yihuimind.config.ts'), 'utf8');
+    return /language: '(?!zh)[a-z]/.test(source) ? 'en' : 'zh';
+  } catch {
+    return 'zh';
+  }
+}
+
 async function promptMissing(opts: InitOptions) {
   const defaultTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
   if (opts.yes) {
@@ -98,7 +108,7 @@ async function promptMissing(opts: InitOptions) {
     const projectName = (opts.projectName ?? 'My Project').trim() || 'My Project';
     const projectSlug = slugify(opts.projectSlug ?? projectName);
     const timezone = (opts.timezone ?? defaultTz).trim() || 'UTC';
-    const locale: 'en' | 'zh' = opts.locale ?? 'en';
+    const locale: 'en' | 'zh' = opts.locale ?? currentLocale(opts.root);
     return { brandName, projectName, projectSlug, timezone, locale };
   }
 
@@ -208,6 +218,29 @@ Welcome to your fresh YihuiMind project workspace.
     `${JSON.stringify({ title: isZh ? '文档库' : 'Knowledge Base', pages: docPages }, null, 2)}\n`,
   );
 
+  await fs.writeFile(
+    path.join(root, 'content/docs/index.md'),
+    isZh
+      ? `---
+title: ${brandName} 文档库
+description: 所有项目文档的入口。
+---
+
+# ${brandName} 文档库
+
+- **[${projectName}](/docs/${projectSlug})**：你的第一个项目
+${hasGuides ? '- **[YihuiMind 使用指南](/docs/yihuimind)**：上手、架构与 MCP 协作协议\n' : ''}`
+      : `---
+title: ${brandName} Docs
+description: Entry point for every project document.
+---
+
+# ${brandName} Docs
+
+- **[${projectName}](/docs/${projectSlug})**: your first project
+${hasGuides ? '- **[YihuiMind guides](/docs/yihuimind)**: quickstart, architecture, and MCP protocol\n' : ''}`,
+  );
+
   // 4. Update yihuimind.config.ts cleanly
   const initials =
     projectName
@@ -217,88 +250,14 @@ Welcome to your fresh YihuiMind project workspace.
       .map((w) => w[0]?.toUpperCase() ?? '')
       .join('') || 'MP';
 
-  const configSource = `export type DashboardProjectConfig = {
-  key: string;
-  label: string;
-  domain: string;
-  featured?: boolean;
-  logo?: string;
-};
+  // Keep the type definitions from the existing file so they can never drift from the engine.
+  const configPath = path.join(root, 'yihuimind.config.ts');
+  const configMarker = 'export const yihuimindConfig: YihuiMindConfig = {';
+  const currentConfig = await fs.readFile(configPath, 'utf8');
+  const markerIndex = currentConfig.indexOf(configMarker);
+  if (markerIndex < 0) throw new Error(`Cannot find "${configMarker}" in yihuimind.config.ts`);
 
-export type MarketingAccountConfig = {
-  key: string;
-  displayName: string;
-  handle: string;
-  xHandle: string;
-  avatar: string;
-  aliases?: string[];
-};
-
-export type TimelineProjectPreset = {
-  name: string;
-  dotClass: string;
-  chipBgClass: string;
-};
-
-export type BoardScopeConfig = {
-  company: {
-    label: string;
-    shortLabel: string;
-  };
-  personal: {
-    label: string;
-    shortLabel: string;
-    keywords: string[];
-  };
-};
-
-export type YihuiMindConfig = {
-  brand: {
-    name: string;
-    shortName: string;
-    tagline: string;
-    description: string;
-    publicUrl: string;
-  };
-  locale: {
-    language: string;
-    timezone: string;
-  };
-  modules: {
-    inbox: boolean;
-    skills: boolean;
-    marketing: boolean;
-    dashboard: boolean;
-    /** X (Twitter) bookmark archive synced by extensions/x-bookmarks. Defaults to true. */
-    xBookmarks?: boolean;
-  };
-  xBookmarks?: {
-    /** Extra X handles allowed to merge into the library. The first synced account is bound automatically. */
-    accounts?: string[];
-  };
-  board: {
-    scopes: BoardScopeConfig;
-  };
-  timeline: {
-    projects: TimelineProjectPreset[];
-  };
-  dashboard: {
-    projects: DashboardProjectConfig[];
-  };
-  marketing: {
-    defaultProjectId: string;
-    externalBoardUrl?: string;
-    externalBoardLabel?: string;
-    accounts: MarketingAccountConfig[];
-  };
-};
-
-function makeAvatarSvg(initials: string, bg: string, fg = '#ffffff'): string {
-  const svg = \`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="20" fill="\${bg}"/><text x="40" y="50" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="28" font-weight="700" fill="\${fg}">\${initials}</text></svg>\`;
-  return \`data:image/svg+xml;utf8,\${encodeURIComponent(svg)}\`;
-}
-
-export const yihuimindConfig: YihuiMindConfig = {
+  const configSource = `${currentConfig.slice(0, markerIndex)}export const yihuimindConfig: YihuiMindConfig = {
   brand: {
     name: '${escapeTs(brandName)}',
     shortName: '${escapeTs(brandName)}',
@@ -374,14 +333,14 @@ export const yihuimindConfig: YihuiMindConfig = {
   },
 };
 `;
-  await fs.writeFile(path.join(root, 'yihuimind.config.ts'), configSource);
+  await fs.writeFile(configPath, configSource);
 
   // 5. Reset src/data/* cleanly
   const guideDocs = hasGuides
     ? [
         {
           id: 'yihuimind-welcome',
-          title: 'Welcome to YihuiMind',
+          title: isZh ? '欢迎使用 YihuiMind' : 'Welcome to YihuiMind',
           project: 'YihuiMind',
           type: 'Guide',
           href: '/docs/yihuimind',
@@ -395,7 +354,7 @@ export const yihuimindConfig: YihuiMindConfig = {
         },
         {
           id: 'yihuimind-quickstart',
-          title: 'Quickstart Guide',
+          title: isZh ? '30 秒快速开始' : 'Quickstart Guide',
           project: 'YihuiMind',
           type: 'Guide',
           href: '/docs/yihuimind/quickstart',
@@ -409,7 +368,7 @@ export const yihuimindConfig: YihuiMindConfig = {
         },
         {
           id: 'yihuimind-x-bookmarks',
-          title: 'X Bookmarks Sync',
+          title: isZh ? 'X 收藏同步' : 'X Bookmarks Sync',
           project: 'YihuiMind',
           type: 'Guide',
           href: '/docs/yihuimind/x-bookmarks',
@@ -463,11 +422,20 @@ export const yihuimindConfig: YihuiMindConfig = {
             accent: 'yellow',
             emoji: '🧠',
             sidebarItems: [
-              { name: 'Welcome to YihuiMind', url: '/docs/yihuimind' },
-              { name: 'Quickstart', url: '/docs/yihuimind/quickstart' },
-              { name: 'Architecture', url: '/docs/yihuimind/architecture' },
-              { name: 'MCP Protocol', url: '/docs/yihuimind/mcp-protocol' },
-              { name: 'X Bookmarks', url: '/docs/yihuimind/x-bookmarks' },
+              {
+                name: isZh ? '欢迎使用 YihuiMind' : 'Welcome to YihuiMind',
+                url: '/docs/yihuimind',
+              },
+              { name: isZh ? '30 秒快速开始' : 'Quickstart', url: '/docs/yihuimind/quickstart' },
+              {
+                name: isZh ? '架构与设计原则' : 'Architecture',
+                url: '/docs/yihuimind/architecture',
+              },
+              {
+                name: isZh ? '原生 MCP 协作协议' : 'MCP Protocol',
+                url: '/docs/yihuimind/mcp-protocol',
+              },
+              { name: isZh ? 'X 收藏同步' : 'X Bookmarks', url: '/docs/yihuimind/x-bookmarks' },
             ],
           },
         ]
@@ -574,6 +542,7 @@ export const yihuimindConfig: YihuiMindConfig = {
               ? `已创建首个项目「${projectName}」，准备开始与 AI Agent 协作。`
               : `Created first project "${projectName}" and ready to collaborate with AI agents.`,
             tags: ['setup'],
+            createdAt: nowIso,
           },
         ],
       },

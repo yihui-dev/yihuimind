@@ -671,3 +671,111 @@ test('a fresh workspace needs no seed file, and a crashed write does not block f
     await rm(directory, { recursive: true, force: true });
   }
 });
+
+test('the 2026 X web client response (snake_case, no legacy text) is parsed the same way', () => {
+  const user = (name) => ({
+    user_results: { result: { __typename: 'User', core: { name, screen_name: name } } },
+  });
+  const modern = (id, extra = {}) => ({
+    __typename: 'Tweet',
+    rest_id: id,
+    core: user('test'),
+    details: { full_text: '正文 https://t.co/a', created_at_ms: 1797858401000 },
+    legacy: { entities: {} },
+    url_entities: [{ url: 'https://t.co/a', expanded_url: 'https://example.com/a' }],
+    media_entities2: [{ type: 'video', media_url_https: 'https://pbs.twimg.com/a.jpg' }],
+    ...extra,
+  });
+  const page = (entries) => ({
+    data: {
+      bookmark_timeline_v2: {
+        timeline: { instructions: [{ __typename: 'TimelineAddEntries', entries }] },
+      },
+    },
+  });
+  const bottom = {
+    entry_id: 'cursor-bottom-1',
+    content: { cursor_type: 'Bottom', value: 'next', stop_on_empty_response: true },
+  };
+  const result = parseBookmarkPage(
+    page([
+      {
+        entry_id: 'tweet-1',
+        sort_index: '42',
+        content: {
+          itemContent: {
+            tweet_results: {
+              result: modern('1', { quoted_tweet_results: { result: modern('2') } }),
+            },
+          },
+        },
+      },
+      { entry_id: 'tweet-3', content: { itemContent: { tweet_results: {} } } },
+      bottom,
+    ]),
+  );
+  assert.equal(result.items.length, 1);
+  assert.equal(result.items[0].text, '正文 https://example.com/a');
+  assert.equal(result.items[0].sourceOrder, '42');
+  assert.equal(result.items[0].hasVideo, true);
+  assert.equal(result.items[0].publishedAt, new Date(1797858401000).toISOString());
+  assert.equal(result.items[0].quotedText, '正文 https://t.co/a');
+  assert.deepEqual(
+    result.unavailable.map((i) => i.id),
+    ['3'],
+  );
+  assert.equal(result.cursor, 'next');
+  assert.equal(result.end, false);
+  assert.equal(parseBookmarkPage(page([bottom])).end, true);
+});
+
+test('page bridge learns the endpoint from a scrolled page, then fetches page one itself', async () => {
+  const code = await readFile(
+    new URL('../../extensions/x-bookmarks/page-bridge.js', import.meta.url),
+    'utf8',
+  );
+  let onWindowMessage;
+  const calls = [];
+  const outgoing = [];
+  const window = {
+    fetch: async (url) => {
+      calls.push(String(url));
+      return new Response(JSON.stringify({ call: calls.length }));
+    },
+    postMessage: (data) => outgoing.push(data),
+    addEventListener: (_type, listener) => {
+      onWindowMessage = listener;
+    },
+  };
+  class XMLHttpRequest {
+    open() {}
+    send() {}
+    setRequestHeader() {}
+  }
+  vm.runInNewContext(code, {
+    window,
+    XMLHttpRequest,
+    URL,
+    Request,
+    Headers,
+    AbortSignal,
+    location: { origin: 'https://x.com', pathname: '/i/history' },
+  });
+  const variables = encodeURIComponent(JSON.stringify({ count: 20, cursor: 'page-2' }));
+  await window.fetch(`https://evil.example/graphql/x/BookmarkTimeline?variables=${variables}`);
+  await window.fetch(`https://api.x.com/graphql/x/BookmarkTimeline?variables=${variables}`);
+  for (let index = 0; index < 10 && !outgoing.length; index++)
+    await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(
+    outgoing.map((m) => m.type),
+    ['READY'],
+  );
+  await onWindowMessage({
+    source: window,
+    origin: 'https://x.com',
+    data: { source: 'ym-x-content', type: 'PAGE', initial: true, requestId: 'first' },
+  });
+  assert.equal(outgoing.at(-1).type, 'PAGE');
+  assert.equal(outgoing.at(-1).payload.call, 3);
+  assert.deepEqual(JSON.parse(new URL(calls[2]).searchParams.get('variables')), { count: 20 });
+});
