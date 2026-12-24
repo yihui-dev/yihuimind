@@ -55,6 +55,6 @@ pnpm dev
 打开根目录的 `yihuimind.config.ts`，即可一站式修改：
 
 - 品牌名称与时区
-- 启用的可选模块（`inbox`、`skills`、`marketing`、`dashboard`）
+- 启用的可选模块（`inbox`、`skills`、`marketing`、`dashboard`、`xBookmarks`）
 - 主线看板分类与关键词
 - 时间线项目配色、项目看板追踪列表与营销账号

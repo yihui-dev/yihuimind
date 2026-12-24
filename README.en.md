@@ -93,6 +93,14 @@ claude mcp add yihuimind -- pnpm --dir "/path/to/yihuimind" mcp:stdio
 
 ---
 
+## Sync Your X Bookmarks
+
+The bundled browser extension ([`extensions/x-bookmarks`](./extensions/x-bookmarks)) archives your X bookmarks locally, searchable at `/x-bookmarks` and readable by your agents. Load the folder via `chrome://extensions` → Developer mode → **Load unpacked**, keep `pnpm dev` running, and start a sync from your X Bookmarks page.
+
+Data stays in the Git-ignored `.yihuimind-data/` folder. The extension reads X's private web endpoint rather than the official API, so it may break and carries some account risk. See its [README](./extensions/x-bookmarks/README.md) first.
+
+---
+
 ## Database, Media Storage & Security
 
 - **Database**: Defaults to local embedded **PGlite** (`.yihuimind-data/pgdata`). Switch to **PostgreSQL** anytime by setting `DATABASE_URL=postgresql://...` (or running `pnpm db:up && pnpm db:setup`).

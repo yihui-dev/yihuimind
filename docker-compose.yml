@@ -50,11 +50,14 @@ services:
       YIHUIMIND_MODULE_SKILLS: ${YIHUIMIND_MODULE_SKILLS:-true}
       YIHUIMIND_MODULE_MARKETING: ${YIHUIMIND_MODULE_MARKETING:-true}
       YIHUIMIND_MODULE_DASHBOARD: ${YIHUIMIND_MODULE_DASHBOARD:-true}
+      YIHUIMIND_MODULE_X_BOOKMARKS: ${YIHUIMIND_MODULE_X_BOOKMARKS:-true}
       YIHUIMIND_LOCAL_CAPABILITIES: "false"
     volumes:
       - ./content:/app/content
       - ./src/data:/app/src/data
       - ./media:/app/media
+      - yihuimind_data:/app/.yihuimind-data
 
 volumes:
+  yihuimind_data:
   yihuimind_pgdata:

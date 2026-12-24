@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "YihuiMind · X 收藏同步",
+  "version": "1.0.0",
+  "description": "把 X 收藏的正文和原链接保存到本机 YihuiMind，支持限速增量同步。",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": {"service_worker": "background.js", "scripts": ["background.js"], "type": "module"},
+  "browser_specific_settings": {"gecko": {"id": "x-bookmarks@yihuimind.local", "strict_min_version": "128.0"}},
+  "action": {"default_popup": "popup.html", "default_title": "同步 X 收藏"},
+  "content_scripts": [
+    {"matches": ["https://x.com/*"], "js": ["page-bridge.js"], "run_at": "document_start", "world": "MAIN"},
+    {"matches": ["https://x.com/*"], "js": ["content.js"], "run_at": "document_start"}
+  ]
+}

@@ -23,7 +23,9 @@ export async function proxy(request: NextRequest) {
         { status: 403 },
       );
     }
-    checkBrowserOrigin(request);
+    // The X bookmarks route enforces its own, stricter origin rules so that the bundled browser
+    // extension (chrome-extension:// / moz-extension://) can write over loopback.
+    if (pathname !== '/api/x-bookmarks') checkBrowserOrigin(request);
     return NextResponse.next();
   } catch (error) {
     if ((error as { status?: number }).status === 403) {

@@ -17,9 +17,11 @@ description: Agent-Native 个人工作台核心理念与功能导览。
 3. **做拍板 `/inbox`**：Agent 收集的外部信号、优化建议与内容草稿统一汇总，由人一键批准入看板或排期。
 4. **沉知识 `/docs`**：本地 Markdown / MDX + ECharts + Excalidraw + CSV / PDF / HTML 多格式渲染，自带 **语音朗读** 与 Obsidian / Cursor 一键打开。
 5. **留轨迹 `/timeline`**：按时间线自动或即时记录你和 Agent 交付的每一个版本、文档与节点。
+6. **收灵感 `/x-bookmarks`**：用浏览器插件把 X 收藏存进本机，能搜索，也能让 Agent 直接读取。
 
 ## 下一步
 
 - 阅读 [30 秒快速开始](/docs/yihuimind/quickstart)
 - 查看 [架构与设计原则](/docs/yihuimind/architecture)
 - 接入 [原生 MCP 协作协议](/docs/yihuimind/mcp-protocol)
+- 安装 [X 收藏同步插件](/docs/yihuimind/x-bookmarks)

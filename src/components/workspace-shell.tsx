@@ -1,4 +1,5 @@
 import {
+  BookmarkSimpleIcon,
   CalendarBlankIcon,
   ChartBarIcon,
   FilesIcon,
@@ -31,6 +32,7 @@ type WorkspaceRoute =
   | 'marketing'
   | 'dashboard'
   | 'timeline'
+  | 'x-bookmarks'
   | 'docs'
   | 'skills'
   | 'trash';
@@ -150,6 +152,14 @@ export async function WorkspaceShell({
       chord: 'g t',
       Icon: CalendarBlankIcon,
       enabled: true,
+    },
+    {
+      id: 'x-bookmarks' as const,
+      href: '/x-bookmarks',
+      label: labels.xBookmarks,
+      chord: 'g x',
+      Icon: BookmarkSimpleIcon,
+      enabled: modules.xBookmarks,
     },
     {
       id: 'docs' as const,

@@ -53,6 +53,19 @@
     "format": "markdown"
   },
   {
+    "id": "yihuimind-x-bookmarks",
+    "title": "X 收藏同步",
+    "project": "YihuiMind",
+    "type": "指南",
+    "href": "/docs/yihuimind/x-bookmarks",
+    "sourcePath": "content/docs/yihuimind/x-bookmarks.md",
+    "createdAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "summary": "安装浏览器插件，把 X 收藏的正文、作者、配图与原链接存进本机知识库。",
+    "tags": ["X", "浏览器插件", "收藏"],
+    "format": "markdown"
+  },
+  {
     "id": "acme-studio-launch-roadmap",
     "title": "Acme Studio v2.4 发布路线图",
     "project": "Acme Studio",

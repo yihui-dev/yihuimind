@@ -8,6 +8,7 @@ type EnabledModules = {
   skills: boolean;
   marketing: boolean;
   dashboard: boolean;
+  xBookmarks: boolean;
 };
 
 function isEditableElement(target: EventTarget | null): boolean {
@@ -22,7 +23,7 @@ function isEditableElement(target: EventTarget | null): boolean {
 }
 
 export function GlobalHotkeys({
-  modules = { inbox: true, skills: true, marketing: true, dashboard: true },
+  modules = { inbox: true, skills: true, marketing: true, dashboard: true, xBookmarks: true },
 }: {
   modules?: EnabledModules;
 }) {
@@ -39,6 +40,7 @@ export function GlobalHotkeys({
       { key: 'm', href: '/marketing', label: '营销', enabled: modules.marketing },
       { key: 'd', href: '/dashboard', label: '数据', enabled: modules.dashboard },
       { key: 't', href: '/timeline', label: '时间线', enabled: true },
+      { key: 'x', href: '/x-bookmarks', label: 'X 收藏', enabled: modules.xBookmarks },
       { key: 'l', href: '/docs', label: '文档', enabled: true },
       { key: 's', href: '/skills', label: 'Skills', enabled: modules.skills },
     ].filter((item) => item.enabled);
@@ -50,7 +52,7 @@ export function GlobalHotkeys({
       chords[entry.key] = { href: entry.href, label: entry.label };
     });
     return { digitRoutes: digits, chordRoutes: chords };
-  }, [modules.dashboard, modules.inbox, modules.marketing, modules.skills]);
+  }, [modules.dashboard, modules.inbox, modules.marketing, modules.skills, modules.xBookmarks]);
 
   useEffect(() => {
     function disarm() {

@@ -269,6 +269,12 @@ export type YihuiMindConfig = {
     skills: boolean;
     marketing: boolean;
     dashboard: boolean;
+    /** X (Twitter) bookmark archive synced by extensions/x-bookmarks. Defaults to true. */
+    xBookmarks?: boolean;
+  };
+  xBookmarks?: {
+    /** Extra X handles allowed to merge into the library. The first synced account is bound automatically. */
+    accounts?: string[];
   };
   board: {
     scopes: BoardScopeConfig;
@@ -310,6 +316,10 @@ export const yihuimindConfig: YihuiMindConfig = {
     skills: true,
     marketing: true,
     dashboard: true,
+    xBookmarks: true,
+  },
+  xBookmarks: {
+    accounts: [],
   },
   board: {
     scopes: {
@@ -397,6 +407,20 @@ export const yihuimindConfig: YihuiMindConfig = {
           format: 'markdown',
           renderMode: 'document',
         },
+        {
+          id: 'yihuimind-x-bookmarks',
+          title: 'X Bookmarks Sync',
+          project: 'YihuiMind',
+          type: 'Guide',
+          href: '/docs/yihuimind/x-bookmarks',
+          sourcePath: 'content/docs/yihuimind/x-bookmarks.md',
+          createdAt: today,
+          updatedAt: today,
+          summary: 'Install the browser extension and sync your X bookmarks locally.',
+          tags: ['YihuiMind', 'X'],
+          format: 'markdown',
+          renderMode: 'document',
+        },
       ]
     : [];
 
@@ -443,6 +467,7 @@ export const yihuimindConfig: YihuiMindConfig = {
               { name: 'Quickstart', url: '/docs/yihuimind/quickstart' },
               { name: 'Architecture', url: '/docs/yihuimind/architecture' },
               { name: 'MCP Protocol', url: '/docs/yihuimind/mcp-protocol' },
+              { name: 'X Bookmarks', url: '/docs/yihuimind/x-bookmarks' },
             ],
           },
         ]

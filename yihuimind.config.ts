@@ -63,6 +63,12 @@ export type YihuiMindConfig = {
     skills: boolean;
     marketing: boolean;
     dashboard: boolean;
+    /** X (Twitter) bookmark archive synced by extensions/x-bookmarks. Defaults to true. */
+    xBookmarks?: boolean;
+  };
+  xBookmarks?: {
+    /** Extra X handles allowed to merge into the library. The first synced account is bound automatically. */
+    accounts?: string[];
   };
   board: {
     scopes: BoardScopeConfig;
@@ -111,6 +117,10 @@ export const yihuimindConfig: YihuiMindConfig = {
     skills: true,
     marketing: true,
     dashboard: true,
+    xBookmarks: true,
+  },
+  xBookmarks: {
+    accounts: [],
   },
   board: {
     scopes: {

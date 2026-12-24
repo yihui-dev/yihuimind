@@ -22,6 +22,10 @@ export function getEnabledModules() {
     skills: envBool(process.env.YIHUIMIND_MODULE_SKILLS, yihuimindConfig.modules.skills),
     marketing: envBool(process.env.YIHUIMIND_MODULE_MARKETING, yihuimindConfig.modules.marketing),
     dashboard: envBool(process.env.YIHUIMIND_MODULE_DASHBOARD, yihuimindConfig.modules.dashboard),
+    xBookmarks: envBool(
+      process.env.YIHUIMIND_MODULE_X_BOOKMARKS,
+      yihuimindConfig.modules.xBookmarks ?? true,
+    ),
   };
 }
 

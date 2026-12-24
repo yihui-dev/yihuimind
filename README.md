@@ -126,7 +126,7 @@ pnpm workspace:init \
   --yes
 ```
 
-也可以随时直接编辑 [`yihuimind.config.ts`](./yihuimind.config.ts) 自定义品牌名、开关可选模块（`inbox` / `skills` / `marketing` / `dashboard`）、配置默认入口 Skill 和时间线分类。
+也可以随时直接编辑 [`yihuimind.config.ts`](./yihuimind.config.ts) 自定义品牌名、开关可选模块（`inbox` / `skills` / `marketing` / `dashboard` / `xBookmarks`）、配置默认入口 Skill 和时间线分类。
 
 ---
 
@@ -177,6 +177,17 @@ claude mcp add yihuimind -- pnpm --dir "/你的路径/yihuimind" mcp:stdio
 
 ---
 
+## 把 X 收藏同步进知识库
+
+仓库自带一个浏览器插件（[`extensions/x-bookmarks`](./extensions/x-bookmarks)），把你在 X 上收藏的帖子存进本机，在 `/x-bookmarks` 里搜索和筛选，Agent 也能直接读取。
+
+1. Chrome 打开 `chrome://extensions`，开启「开发者模式」，加载 `extensions/x-bookmarks` 文件夹
+2. 保持 `pnpm dev` 运行，打开 X 的 Bookmarks 页面，点插件开始同步
+
+收藏只存在本机的 `.yihuimind-data/`，不会进 Git。插件读取的是 X 网页接口，不是官方 API，存在失效和账号风险，使用前请看[完整说明](./content/docs/yihuimind/x-bookmarks.md)。
+
+---
+
 ## 数据库选型：零依赖本机 ↔ 生产级 PostgreSQL
 
 同一个代码库、同一套 SQL 迁移，通过一个环境变量无缝切换：
@@ -224,6 +235,7 @@ pnpm format             # 使用 Biome 格式化代码
 pnpm workspace:init     # 清空示例数据并改成你自己的工作台名称与项目
 pnpm mcp:print-config   # 打印 Claude Code / Cursor / Codex 的 MCP 配置
 pnpm doc:add            # 快速新建并登记一篇 Markdown 文档
+pnpm ext:firefox        # 生成 Firefox 版 X 收藏同步插件
 pnpm asset:upload       # 上传素材到本地 media/ 或 Cloudflare R2 / S3
 ```
 

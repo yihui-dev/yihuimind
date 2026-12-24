@@ -16,6 +16,7 @@ export const navLabels: Record<
     marketing: string;
     dashboard: string;
     timeline: string;
+    xBookmarks: string;
     docs: string;
     skills: string;
     trash: string;
@@ -31,6 +32,7 @@ export const navLabels: Record<
     marketing: '营销看板',
     dashboard: '项目看板',
     timeline: '时间线',
+    xBookmarks: 'X 收藏',
     docs: '文档库',
     skills: 'Agent Skills',
     trash: '回收站',
@@ -45,6 +47,7 @@ export const navLabels: Record<
     marketing: 'Marketing',
     dashboard: 'Metrics',
     timeline: 'Timeline',
+    xBookmarks: 'X Bookmarks',
     docs: 'Docs',
     skills: 'Skills',
     trash: 'Trash',

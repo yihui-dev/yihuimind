@@ -12,6 +12,12 @@ export function localRequestAllowed(input: {
   preflightMethod?: string;
   preflightHeaders?: string;
 }): boolean;
+export function localUpgradeAllowed(input: {
+  remoteAddress?: string;
+  host?: string;
+  origin?: string;
+  port: string | number;
+}): boolean;
 export function createLoopbackProxy(input: {
   port: string | number;
   upstreamPort: string | number;

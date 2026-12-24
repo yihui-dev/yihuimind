@@ -23,6 +23,8 @@ YihuiMind is designed primarily as a **local-first personal workspace** bound to
    - Mutating MCP tools enforce optimistic locking (`expectedVersion`), idempotency keys (`idempotencyKey`), `SAVEPOINT` dry-run previews, and immutable audit logs (`change_events`).
 7. **Media path protection**:
    - Local media serving (`/api/assets/local/...`, `/api/local-media`) blocks path traversal, sensitive dotfiles (`.env`, `.git`, `.ssh`), and escaping symlinks.
+8. **X bookmarks extension**:
+   - `/api/x-bookmarks` accepts writes only over loopback from a browser-extension origin (or this workspace itself) carrying a custom header; other websites and other local ports are rejected. Data is stored in the Git-ignored `.yihuimind-data/`.
 
 ### Self-Hosting Checklist / 公网自托管必做清单
 

@@ -27,6 +27,7 @@
     "db:index-documents": "tsx scripts/platform/index-documents.ts",
     "db:setup": "pnpm db:migrate && pnpm db:seed",
     "doc:add": "tsx scripts/doc-add.ts",
+    "ext:firefox": "node scripts/build-x-bookmarks-firefox.mjs",
     "asset:upload": "tsx scripts/storage/upload-asset.ts",
     "asset:offload": "tsx scripts/storage/offload-library-media.ts",
     "timeline:add": "node scripts/timeline-add.mjs",
@@ -36,7 +37,7 @@
     "sync:local": "tsx scripts/platform/local-adapter.ts",
     "metrics:import": "tsx scripts/platform/import-metrics.ts",
     "build:platform-tools": "node scripts/platform/bundle.mjs",
-    "test:local": "tsx --test tests/platform/pglite-local.integration.test.ts tests/platform/r2-storage.test.ts tests/platform/local-reveal.test.ts tests/platform/local-auth.test.ts",
+    "test:local": "tsx --test tests/platform/pglite-local.integration.test.ts tests/platform/r2-storage.test.ts tests/platform/local-reveal.test.ts tests/platform/local-auth.test.ts tests/platform/loopback-upgrade.test.ts tests/platform/x-bookmarks.test.ts tests/platform/x-bookmarks-firefox.test.ts tests/platform/x-bookmarks-route.test.ts",
     "test:platform": "node scripts/platform/test.mjs",
     "test:smoke": "node scripts/platform/smoke.mjs"
   },
